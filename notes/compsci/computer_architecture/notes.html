@@ -1,0 +1,560 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Computer Architecture - notebook</title>
+
+
+        <!-- Custom HTML head -->
+        <link rel="icon" href="theme/logo.png">
+        
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/custom-e80eafda.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-34936ab6.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-5b134c07.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <a href="https://rnemeth90.github.io" class="back-to-blog">
+                    🏠 Back to Blog
+                </a>
+                
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">notebook</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="computer-architecture"><a class="header" href="#computer-architecture">Computer Architecture</a></h1>
+<h2 id="table-of-contents"><a class="header" href="#table-of-contents">Table of Contents</a></h2>
+<ol>
+<li><a href="#cpu-architecture">CPU Architecture</a></li>
+<li><a href="#risc-vs-cisc">RISC vs CISC</a></li>
+<li><a href="#von-neumann-architecture-model">von Neumann Architecture Model</a></li>
+<li><a href="#memory-and-addressing">Memory and Addressing</a></li>
+<li><a href="#the-von-neumann-bottleneck">The von Neumann Bottleneck</a></li>
+<li><a href="#modern-innovations-in-computer-architecture">Modern Innovations in Computer Architecture</a></li>
+</ol>
+<hr>
+<h2 id="cpu-architecture"><a class="header" href="#cpu-architecture">CPU Architecture</a></h2>
+<p>The <strong>Central Processing Unit (CPU)</strong> is the main processing unit in a computer. It contains:</p>
+<ul>
+<li><strong>Control Unit (CU)</strong>: fetches instructions and controls data movement and execution.</li>
+<li><strong>Arithmetic/Logic Unit (ALU)</strong>: performs arithmetic and logical operations requested by instructions.</li>
+<li><strong>Registers</strong>: small, fast storage locations in or near the CPU.</li>
+</ul>
+<p>The Von Neumann architecture, developed in the mid-20th century, remains the basis of most modern computers, servers, and smartphones. Its main components are:</p>
+<ul>
+<li>CPU</li>
+<li>Memory</li>
+<li>Input/output devices</li>
+<li>Mass storage</li>
+<li>Keyboard and display</li>
+</ul>
+<p>This architecture executes machine code to perform algorithms. Assembly is especially important because it directly exposes CPU and memory interactions, allowing us to understand instruction behavior and the cost of memory access. Understanding these components is also valuable for binary exploitation: general design is sufficient for basic stack overflows, while ROP and heap exploitation require a deeper knowledge of registers, memory layout, and instruction flow.</p>
+<p>The CPU’s <strong>Instruction Set Architecture (ISA)</strong> determines how instructions are represented and processed. CISC architectures use fewer, more complex instructions; RISC architectures use many simpler instructions that execute in shorter, lower-power cycles.</p>
+<h3 id="clock-speed-and-clock-cycles"><a class="header" href="#clock-speed-and-clock-cycles">Clock Speed and Clock Cycles</a></h3>
+<ul>
+<li>A CPU clock generates repeated ticks called <strong>clock cycles</strong>.</li>
+<li>Clock speed is measured in Hertz: one Hertz is one cycle per second. A 3.0 GHz CPU has 3 billion cycles per second per core.</li>
+<li>The CU or ALU performs basic operations during clock cycles.</li>
+<li>Modern CPUs use multiple cores and threads to execute several instruction cycles concurrently.</li>
+</ul>
+<h3 id="instruction-cycle"><a class="header" href="#instruction-cycle">Instruction Cycle</a></h3>
+<p>An <strong>instruction cycle</strong> is the sequence needed to process one machine instruction. It has four stages:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Stage</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Fetch</td><td>Obtain the next instruction address from the Instruction Address Register (IAR) or program counter</td></tr>
+<tr><td>Decode</td><td>Read and decode the instruction to determine the operation and operands</td></tr>
+<tr><td>Execute</td><td>Obtain operands and perform the operation in the ALU or CU</td></tr>
+<tr><td>Store</td><td>Write the result to the destination register or memory location</td></tr>
+</tbody>
+</table>
+</div>
+<p>The CU performs fetch, decode, execution coordination, and store operations. The ALU performs arithmetic and logical execution. Each instruction may require multiple clock cycles depending on its complexity and the CPU architecture.</p>
+<p>For example, <code>add rax, 1</code> is processed by fetching the machine instruction, decoding it to identify the add operation, reading and incrementing the value in <code>rax</code>, and storing the result back in <code>rax</code>.</p>
+<p>Older CPUs executed instructions sequentially. Modern CPUs use multithreading, multiple cores, and pipelining to overlap or parallelize instruction cycles.</p>
+<h3 id="processor-specific-isa-and-syntax"><a class="header" href="#processor-specific-isa-and-syntax">Processor-specific ISA and Syntax</a></h3>
+<p>Each processor family implements its own ISA and machine-code interpretation. The same machine-code bytes can mean different instructions on different architectures. For example, one x86-64 machine-code sequence may represent <code>add rax, 1</code>, while that same sequence can represent another instruction on ARM.</p>
+<p>A processor architecture may also support multiple assembly syntax forms. Intel and AT&amp;T syntax describe the same x86 operations differently, including operand order and type/size notation:</p>
+<ul>
+<li>Intel: <code>add rax, 1</code></li>
+<li>AT&amp;T: <code>addq $1, %rax</code></li>
+</ul>
+<p>Both can assemble to equivalent machine code for the underlying x86 implementation. Intel x86-64 syntax is the focus in most desktop/server assembly notes, especially for Linux, while ARM uses a different ISA.</p>
+<p>To identify the architecture of a Linux system:</p>
+<pre><code class="language-shell">lscpu
+uname -m
+</code></pre>
+<p>Relevant <code>lscpu</code> fields include the architecture (for example, <code>x86_64</code>), supported 32-bit/64-bit modes, and byte order (x86-64 is little-endian).</p>
+<hr>
+<h2 id="memory"><a class="header" href="#memory">Memory</a></h2>
+<p><strong>Primary memory</strong> stores the instructions and temporary data of running programs. It is closer and faster than storage, but capacity and speed vary greatly.</p>
+<h3 id="cache"><a class="header" href="#cache">Cache</a></h3>
+<p>Cache memory is inside or close to the CPU and is faster than RAM because it operates near CPU clock speed. It is small, expensive, and divided into levels:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Level</th><th>Typical location and size</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>L1</td><td>Kilobytes, dedicated to each core</td><td>Fastest cache tier, after registers</td></tr>
+<tr><td>L2</td><td>Megabytes, dedicated to each core</td><td>Fast middle tier</td></tr>
+<tr><td>L3</td><td>Megabytes, shared or common to cores</td><td>Larger last-level cache; faster than RAM, slower than L1/L2</td></tr>
+</tbody>
+</table>
+</div>
+<p>Cache avoids waiting on slower RAM for frequently used instructions and data. A register access can take about one clock cycle, L1 cache a few cycles, and RAM roughly hundreds of cycles.</p>
+<h3 id="ram"><a class="header" href="#ram">RAM</a></h3>
+<p>RAM is much larger than cache, generally ranging from gigabytes to terabytes. It is also farther from the CPU and slower. It holds the data and instructions of every running program. When a program closes, its RAM contents are freed or made available for reuse.</p>
+<p>On a 32-bit system, addresses range from <code>0x00000000</code> through <code>0xffffffff</code>, allowing up to (2^{32}) bytes, or 4 GB. A 64-bit address space extends through <code>0xffffffffffffffff</code>, with a theoretical maximum of (2^{64}) bytes.</p>
+<p>Each running application receives a virtual memory layout containing:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Segment</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Stack</td><td>Fixed-size, last-in/first-out storage accessed mainly with push and pop operations</td></tr>
+<tr><td>Heap</td><td>Flexible, larger storage that supports allocation and deallocation in any order</td></tr>
+<tr><td>Data</td><td>Initialized variables</td></tr>
+<tr><td><code>.bss</code></td><td>Reserved, uninitialized data/buffer space</td></tr>
+<tr><td>Text</td><td>Executable instructions loaded for the CPU</td></tr>
+</tbody>
+</table>
+</div>
+<p>The heap is larger and more flexible than the stack, but allocation and access are generally slower.</p>
+<h3 id="io-and-storage"><a class="header" href="#io-and-storage">I/O and Storage</a></h3>
+<p>Input/output devices include keyboards, displays, network interfaces, and secondary storage. The CPU communicates with devices through bus interfaces that transfer addresses and data using electrical signals. Each bus has a width, often a multiple of 4 bits, with buses as wide as 128 bits or more depending on the architecture.</p>
+<p>Secondary storage holds data permanently and is slower to access than RAM because it is farther from the CPU and has higher capacity. Common buses include SATA and USB. Traditional HDD and tape storage is slower than SSD storage, while SSDs retain data without power but remain slower than RAM and are still accessed over external interfaces.</p>
+<p>The speed and capacity hierarchy, from fastest/smallest to slowest/largest, is:</p>
+<pre><code class="language-text">Registers -&gt; L1 -&gt; L2 -&gt; L3 -&gt; RAM -&gt; Storage
+</code></pre>
+<p>The exact limits vary by CPU, but farther components and larger capacities generally have greater access latency.</p>
+<hr>
+<h2 id="risc-vs-cisc"><a class="header" href="#risc-vs-cisc">RISC vs CISC</a></h2>
+<p>An <strong>Instruction Set Architecture (ISA)</strong> defines the assembly-language interface of a processor: its instruction syntax and semantics, registers, memory-address format, and data types. It determines how instructions are encoded and executed, and therefore affects instruction complexity, execution order, and processor design.</p>
+<p>An ISA is distinct from a micro-architecture. The ISA defines the architecture a program sees, while the micro-architecture is a specific hardware implementation of that ISA. For example, AMD and Intel implement the x86 ISA with different internal designs.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>ISA component</th><th>Role</th><th>Examples</th></tr>
+</thead>
+<tbody>
+<tr><td>Instructions</td><td>Opcode plus operands</td><td><code>add rax, 1</code>, <code>mov rsp, rax</code>, <code>push rax</code></td></tr>
+<tr><td>Registers</td><td>Temporary storage for operands, addresses, or instructions</td><td><code>rax</code>, <code>rsp</code>, <code>rip</code></td></tr>
+<tr><td>Memory addresses</td><td>Locations holding data or instructions; may reference memory or registers</td><td><code>0xffffffffaa8a25ff</code>, <code>0x44d0</code>, <code>$rax</code></td></tr>
+<tr><td>Data types</td><td>Representations of stored data</td><td>Byte, word, double word</td></tr>
+</tbody>
+</table>
+</div>
+<p>Examples of ISAs include x86, ARM, MIPS, SPARC, and PowerPC.</p>
+<h3 id="cisc"><a class="header" href="#cisc">CISC</a></h3>
+<p><strong>Complex Instruction Set Computer (CISC)</strong> designs favor fewer, more powerful instructions that combine several operations. Intel and AMD processors are CISC designs.</p>
+<ul>
+<li>CISC grew from limited memory and transistor budgets: combining operations into compact instructions reduced program size.</li>
+<li>The CPU is designed to perform many complex instructions, so its control circuitry is larger and more specialized.</li>
+<li>Hardware is optimized to execute many complex instructions.</li>
+<li>One instruction may perform fetch, decode, execute, and store operations on several operands.</li>
+<li>Instructions have variable length and may require multiple clock cycles.</li>
+<li>Programs generally contain fewer instructions, but the processor and control circuitry are more complex.</li>
+<li>Complex instructions consume more power and produce more heat.</li>
+</ul>
+<h3 id="risc"><a class="header" href="#risc">RISC</a></h3>
+<p><strong>Reduced Instruction Set Computer (RISC)</strong> designs favor a small set of simple instructions and move optimization to the assembler/compiler and software.</p>
+<ul>
+<li>RISC hardware supports roughly 200 instruction types instead of the roughly 1,500 found in CISC designs.</li>
+<li>Complex operations are assembled from several simple instructions, shifting optimization to assembly or compiler-generated code.</li>
+<li>Hardware is simpler and supports relatively few instruction types.</li>
+<li>Complex operations are assembled from several simple instructions.</li>
+<li>Instructions are fixed-length, commonly 32 or 64 bits.</li>
+<li>Each instruction stage can execute in a predictable clock cycle, enabling efficient pipelining.</li>
+<li>Fixed-length simple instructions and overlap between pipeline stages reduce power use, making RISC suitable for smartphones and battery-powered laptops.</li>
+<li>ARM and Apple Silicon are common RISC examples.</li>
+</ul>
+<h3 id="cisc-vs-risc"><a class="header" href="#cisc-vs-risc">CISC vs. RISC</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Area</th><th>CISC</th><th>RISC</th></tr>
+</thead>
+<tbody>
+<tr><td>Instruction complexity</td><td>Complex, multi-operation instructions</td><td>Simple instructions composed into complex operations</td></tr>
+<tr><td>Instruction length</td><td>Variable, often multiples of 8 bits</td><td>Fixed, commonly 32 or 64 bits</td></tr>
+<tr><td>Instructions per program</td><td>Fewer and shorter code</td><td>More and longer code</td></tr>
+<tr><td>Optimization</td><td>Primarily in CPU hardware</td><td>Primarily in assembly and compiler-generated software</td></tr>
+<tr><td>Execution time</td><td>Variable; often multiple clock cycles</td><td>Fixed and pipeline-friendly</td></tr>
+<tr><td>Instruction set size</td><td>Large, roughly 1,500 instructions</td><td>Small, roughly 200 instructions</td></tr>
+<tr><td>Power use</td><td>Higher</td><td>Much lower</td></tr>
+</tbody>
+</table>
+</div>
+<p>CISC was historically useful because memory and storage were expensive and limited. RISC became less constrained as compilers improved and memory/storage grew, allowing software optimization and pipelining to deliver high performance at lower power. CISC remains dominant in desktop and server environments because Intel/AMD processors are widespread and retain extensive software compatibility, while RISC is increasingly common across modern devices.</p>
+<hr>
+<h2 id="von-neumann-architecture-model"><a class="header" href="#von-neumann-architecture-model">von Neumann Architecture Model</a></h2>
+<ul>
+<li>All modern processors adhere to the von Neumann architecture model.</li>
+<li>The von Neumann architecture consists of five components:
+<ol>
+<li>
+<p><strong>Processing Unit</strong>:</p>
+<ul>
+<li>Composed of the <strong>Arithmetic/Logic Unit (ALU)</strong> and <strong>Registers</strong>.</li>
+<li>The ALU performs mathematical operations (addition, subtraction, etc.).</li>
+<li>Registers are fast storage units for program data and instructions being executed.</li>
+</ul>
+</li>
+<li>
+<p><strong>Control Unit</strong>:</p>
+<ul>
+<li>Responsible for loading instructions from memory and coordinating execution with the processing unit.</li>
+<li>Contains the <strong>Program Counter (PC)</strong> and <strong>Instruction Register (IR)</strong>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Memory Unit</strong>:</p>
+<ul>
+<li>Stores program data and instructions in <strong>Random Access Memory (RAM)</strong>.</li>
+<li>RAM provides fast, direct access to memory locations via unique addresses.</li>
+</ul>
+</li>
+<li>
+<p><strong>Input Unit</strong>:</p>
+<ul>
+<li>Loads program data and instructions into the computer.</li>
+</ul>
+</li>
+<li>
+<p><strong>Output Unit</strong>:</p>
+<ul>
+<li>Stores or displays program results.</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<h3 id="fetch-decode-execute-store-feds-cycle"><a class="header" href="#fetch-decode-execute-store-feds-cycle">Fetch-Decode-Execute-Store (FEDS) Cycle</a></h3>
+<ol>
+<li><strong>Fetch</strong>: The control unit fetches the next instruction from memory using the program counter. The control unit places that address on the address bus and increments the PC. It also places the read command on the control bus. The memory unit then reads the bytes stored at the address and places them on the data bus which is then read by the control unit. The instruction register stores the bytes of the instruction received from the memory unit.</li>
+<li><strong>Decode</strong>: The control unit decodes the instuction stored in the instruction register. It decodes the opcode and operands, determining what action to take.</li>
+<li><strong>Execute</strong>: The processing unit executes the instruction. The ALU performs the necessary calculations or data manipulations.</li>
+<li><strong>Store</strong>: Results are stored in memory or registers.</li>
+</ol>
+<ul>
+<li>Example: In modern systems, 32-bit processors can address up to (2^{32}) bytes of memory (4 GB).</li>
+</ul>
+<hr>
+<h2 id="memory-and-addressing"><a class="header" href="#memory-and-addressing">Memory and Addressing</a></h2>
+<ul>
+<li><strong>Smallest Addressable Unit</strong>: In modern systems, the smallest addressable memory unit is 1 byte (8 bits).</li>
+<li><strong>32-bit vs. 64-bit Architectures</strong>:
+<ul>
+<li>32-bit systems: Address up to (2^{32}) bytes (4 GB).</li>
+<li>64-bit systems: Address up to (2^{64}) bytes (16 exabytes).</li>
+</ul>
+</li>
+<li><strong>Memory Hierarchy</strong>:
+<ul>
+<li>Registers &gt; Cache &gt; RAM &gt; Secondary Storage.</li>
+<li>Each layer balances speed and capacity, with registers being the fastest but smallest.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="the-von-neumann-bottleneck"><a class="header" href="#the-von-neumann-bottleneck">The von Neumann Bottleneck</a></h2>
+<ul>
+<li><strong>Definition</strong>: The limitation caused by the shared bus between memory and the CPU, which slows data transfer.</li>
+<li><strong>Consequences</strong>:
+<ul>
+<li>Slower execution of memory-intensive programs.</li>
+<li>Limits on parallel execution.</li>
+</ul>
+</li>
+<li><strong>Mitigation</strong>:
+<ul>
+<li>Use of <strong>caches</strong> to reduce frequent memory access.</li>
+<li>Development of <strong>pipelining</strong> and <strong>out-of-order execution</strong> to improve instruction throughput.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="modern-innovations-in-computer-architecture"><a class="header" href="#modern-innovations-in-computer-architecture">Modern Innovations in Computer Architecture</a></h2>
+<ul>
+<li><strong>Harvard Architecture</strong>:
+<ul>
+<li>Separates data and instruction memory, reducing the von Neumann bottleneck.</li>
+</ul>
+</li>
+<li><strong>Multicore Processors</strong>:
+<ul>
+<li>Incorporate multiple CPUs (cores) on a single chip for parallel execution.</li>
+</ul>
+</li>
+<li><strong>Pipelining</strong>:
+<ul>
+<li>Breaks instruction execution into stages, allowing multiple instructions to be processed simultaneously.</li>
+<li>Each instruction takes 4 cycles: fetch, decode, execute, store, resulting in a CPI (cycles per instruction) of 4</li>
+<li>The control circuitry of a CPU can be tweaked to obtain a better CPI value</li>
+<li>The CPU circuity involved with executing each stage of the 4 stages is only actively involved once every 4 cycles. The other 3 cycles it sits idle. For example, in a given instruction, after the fetch stage, the fetch circuity sits idle for the remaining 3 clock cycles in the execution of the instruction. Pipelining is the act of allowing the fetch circuitry to execute the fetch stage for other instructions. Put another way, CPU pipelining is the idea of starting the execution of the  next instruction before the current instruction has fully completed its execution. Sequences of instructions can overlap.</li>
+<li>The Intel Core i7 has a 14 stage pipeline</li>
+<li>A pipeline stall occurs when any stage of execution is forced to wait on another before it can continue</li>
+</ul>
+</li>
+<li><strong>Speculative Execution</strong>:
+<ul>
+<li>Predicts and executes instructions before they are needed, increasing efficiency.</li>
+</ul>
+</li>
+<li><strong>Graphics Processing Units (GPUs)</strong>:
+<ul>
+<li>Specialized processors optimized for parallel computation, commonly used in machine learning and graphics.</li>
+</ul>
+</li>
+<li><strong>RISC-V</strong>:
+<ul>
+<li>A modern open-standard RISC architecture gaining popularity for its flexibility and extensibility.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="building-a-processor"><a class="header" href="#building-a-processor">Building a Processor</a></h2>
+<ul>
+<li>The CPU implements the processing and control units of the von Neumann architecture.</li>
+<li>Key components include the ALU, registers, and control unit.</li>
+</ul>
+<h3 id="alu"><a class="header" href="#alu">ALU</a></h3>
+<ul>
+<li>Performs all arithmetic and logical operations on signed and unsigned integers. A separate floating point unit performs arithmetic on floating-point numbers.</li>
+<li>The ALU takes integer operands and opcode values that specify an operation to perform on the operands</li>
+</ul>
+<h3 id="registers"><a class="header" href="#registers">Registers</a></h3>
+<ul>
+<li>Fast, small storage units within the CPU that hold data and instructions being executed.</li>
+<li>Common registers include the Program Counter (PC), Instruction Register (IR), and General-Purpose Registers (GPRs).</li>
+<li>The CPU’s set of general-purpose registers is organized into a register file circuit.
+<ul>
+<li>A register file consists of a set of register circuits for storing data values and some control circuits for controlling reads and writes to its registers</li>
+</ul>
+</li>
+<li></li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../compsci/computer_architecture/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../compsci/computer_architecture/transistors.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../compsci/computer_architecture/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../compsci/computer_architecture/transistors.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-eefea253.min.js"></script>
+        <script src="../../mermaid-init-53b67c53.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
