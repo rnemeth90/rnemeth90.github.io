@@ -1,0 +1,1539 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Assembly - notebook</title>
+
+
+        <!-- Custom HTML head -->
+        <link rel="icon" href="theme/logo.png">
+        
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/custom-e80eafda.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-86046fc2.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-053bbaf3.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <a href="https://rnemeth90.github.io" class="back-to-blog">
+                    🏠 Back to Blog
+                </a>
+                
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">notebook</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="assembly"><a class="header" href="#assembly">Assembly</a></h1>
+<h2 id="table-of-contents"><a class="header" href="#table-of-contents">Table of Contents</a></h2>
+<ul>
+<li><a href="#assembly-language">Assembly Language</a></li>
+<li><a href="#syntaxes">Syntaxes</a>
+<ul>
+<li><a href="#intel">Intel</a></li>
+<li><a href="#att">AT&amp;T</a></li>
+<li><a href="#side-by-side-comparison">Side-by-side comparison</a></li>
+</ul>
+</li>
+<li><a href="#registers">Registers</a>
+<ul>
+<li><a href="#general-purpose-registers">General-Purpose Registers</a></li>
+<li><a href="#control-registers">Control Registers</a></li>
+<li><a href="#segment-registers">Segment Registers</a></li>
+<li><a href="#eflags-register">EFLAGS Register</a></li>
+<li><a href="#register-size-sub-divisions">Register size sub-divisions</a></li>
+</ul>
+</li>
+<li><a href="#memory--addressing-modes">Memory &amp; Addressing Modes</a></li>
+<li><a href="#address-endianness">Address Endianness</a></li>
+<li><a href="#data-types">Data Types</a></li>
+<li><a href="#program-sections">Program Sections</a></li>
+<li><a href="#nasm-file-structure">NASM File Structure</a></li>
+<li><a href="#data-directives">Data Directives</a></li>
+<li><a href="#instructions">Instructions</a>
+<ul>
+<li><a href="#data-movement">Data Movement</a></li>
+<li><a href="#arithmetic">Arithmetic</a></li>
+<li><a href="#logical">Logical</a></li>
+<li><a href="#shift--rotate">Shift &amp; Rotate</a></li>
+<li><a href="#control-flow">Control Flow</a></li>
+<li><a href="#stack-operations">Stack Operations</a></li>
+<li><a href="#string-operations">String Operations</a></li>
+</ul>
+</li>
+<li><a href="#the-stack">The Stack</a></li>
+<li><a href="#system-calls-linux-int-0x80">System Calls (Linux int 0x80)</a></li>
+<li><a href="#assembling--linking">Assembling &amp; Linking</a></li>
+<li><a href="#gnu-debugger-gdb">GNU Debugger (GDB)</a>
+<ul>
+<li><a href="#break">Break</a></li>
+<li><a href="#examine">Examine</a></li>
+<li><a href="#step">Step</a></li>
+<li><a href="#modify">Modify</a></li>
+</ul>
+</li>
+<li><a href="#calling-conventions">Calling Conventions</a></li>
+<li><a href="#example-programs">Example Programs</a></li>
+</ul>
+<hr>
+<h2 id="assembly-language"><a class="header" href="#assembly-language">Assembly Language</a></h2>
+<p>High-level languages are easier for humans to read and write, but CPUs process binary machine code. <strong>Assembly language</strong> provides a human-readable symbolic representation of processor instructions. It differs from processor to processor because each Instruction Set Architecture (ISA) defines its own instructions and machine-code encodings.</p>
+<p>Assembly, machine code, and binary machine instructions represent the same operations in different forms:</p>
+<ul>
+<li>Assembly: <code>mov rax, 1</code></li>
+<li>Hex/shellcode: <code>48 c7 c0 01</code></li>
+<li>Binary: <code>01001000 11000111 11000000 00000001</code></li>
+</ul>
+<p>Machine-code bytes are CPU-specific. The same bytes can represent different instructions on x86 and ARM processors.</p>
+<h3 id="compilers-and-interpreters"><a class="header" href="#compilers-and-interpreters">Compilers and Interpreters</a></h3>
+<p>In the past, applications were commonly written in assembly for each target processor. Modern high-level languages improve portability:</p>
+<ol>
+<li>A compiler translates high-level source code into assembly for the target processor.</li>
+<li>The assembler translates that assembly into machine code.</li>
+<li>The linker combines machine-code objects and libraries into an executable.</li>
+</ol>
+<p>Interpreted languages such as Python, PHP, Bash, and JavaScript use runtime interpreters and precompiled libraries. When an interpreter executes a command, that command usually reaches compiled C or C++ library code and ultimately processor-specific machine instructions. Java differs slightly: source is compiled into portable Java bytecode, then interpreted or compiled to machine code by the local Java runtime.</p>
+<p>C and C++ compile directly to native machine code and are therefore generally well suited to processor-intensive applications. Java bytecode adds an execution/compilation layer and may be slower than direct native compilation.</p>
+<h3 id="pentesting-value"><a class="header" href="#pentesting-value">Pentesting Value</a></h3>
+<p>Assembly is essential for binary exploitation. Disassemblers and debuggers expose the instructions and memory operations behind a compiled program, while custom exploits often use instruction sequences to control execution.</p>
+<ul>
+<li>Stack overflows require basic understanding of CPU, memory, and control flow.</li>
+<li>Return-oriented programming (ROP) requires detailed knowledge of instructions and register/memory use.</li>
+<li>Heap exploitation requires deeper knowledge of memory allocation and layout.</li>
+<li>Shellcode is machine code represented as hexadecimal bytes that can be injected or loaded into memory for execution.</li>
+</ul>
+<p>Intel x86-64 is common in modern computers and servers. ARM is increasingly common in smartphones and laptops, and ARM assembly knowledge is useful for exploiting binaries on those platforms.</p>
+<hr>
+<h1 id="syntaxes"><a class="header" href="#syntaxes">Syntaxes</a></h1>
+<p>There are 2 types of assembly language syntax in common use:</p>
+<h2 id="intel"><a class="header" href="#intel">Intel</a></h2>
+<ul>
+<li>Used by NASM, MASM, and in Intel documentation</li>
+<li>Destination operand comes <strong>first</strong>: <code>mov dst, src</code></li>
+<li>No prefix on register names: <code>eax</code>, <code>ebx</code></li>
+<li>Immediate values have no prefix: <code>mov eax, 5</code></li>
+<li>Memory references use square brackets: <code>mov eax, [ebx]</code></li>
+<li>Size specified on the operand when ambiguous: <code>mov DWORD PTR [ebx], 5</code></li>
+</ul>
+<pre><code class="language-asm">mov eax, 1        ; move immediate 1 into eax
+mov ebx, eax      ; copy eax into ebx
+add eax, 5        ; eax = eax + 5
+mov eax, [ebx]    ; load value at address in ebx into eax
+</code></pre>
+<h2 id="att"><a class="header" href="#att">AT&amp;T</a></h2>
+<ul>
+<li>Used by GAS (GNU Assembler — default for <code>.s</code> files with <code>gcc</code>/<code>as</code>)</li>
+<li>Source operand comes <strong>first</strong>: <code>mov src, dst</code></li>
+<li>Registers prefixed with <code>%</code>: <code>%eax</code>, <code>%ebx</code></li>
+<li>Immediate values prefixed with <code>$</code>: <code>$5</code>, <code>$0x80</code></li>
+<li>Memory references use parentheses: <code>(%ebx)</code></li>
+<li><strong>Size suffix</strong> on the mnemonic (b=byte, w=word, l=long/32-bit, q=quad/64-bit):
+<ul>
+<li><code>movb</code> — 8-bit</li>
+<li><code>movw</code> — 16-bit</li>
+<li><code>movl</code> — 32-bit</li>
+<li><code>movq</code> — 64-bit</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-asm">movl $1, %eax         # move immediate 1 into eax
+movl %eax, %ebx       # copy eax into ebx
+addl $5, %eax         # eax = eax + 5
+movl (%ebx), %eax     # load value at address in ebx into eax
+</code></pre>
+<h2 id="side-by-side-comparison"><a class="header" href="#side-by-side-comparison">Side-by-side comparison</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Operation</th><th>Intel (NASM)</th><th>AT&amp;T (GAS)</th></tr>
+</thead>
+<tbody>
+<tr><td>Move immediate</td><td><code>mov eax, 5</code></td><td><code>movl $5, %eax</code></td></tr>
+<tr><td>Move register</td><td><code>mov ebx, eax</code></td><td><code>movl %eax, %ebx</code></td></tr>
+<tr><td>Load from memory</td><td><code>mov eax, [ebx]</code></td><td><code>movl (%ebx), %eax</code></td></tr>
+<tr><td>Store to memory</td><td><code>mov [ebx], eax</code></td><td><code>movl %eax, (%ebx)</code></td></tr>
+<tr><td>Add immediate</td><td><code>add eax, 10</code></td><td><code>addl $10, %eax</code></td></tr>
+<tr><td>Jump</td><td><code>jmp label</code></td><td><code>jmp label</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h1 id="registers"><a class="header" href="#registers">Registers</a></h1>
+<p>Registers are small, fast storage areas on the CPU. In IA-32 (x86-32) architecture there are:</p>
+<ul>
+<li>8 general-purpose 32-bit registers</li>
+<li>6 16-bit segment registers</li>
+<li>1 32-bit EFLAGS register</li>
+<li>1 32-bit instruction pointer (EIP)</li>
+<li>Several control registers (CR0–CR4)</li>
+</ul>
+<p>Registers are grouped into categories: <strong>general-purpose</strong>, <strong>control</strong>, and <strong>segment</strong>.</p>
+<h2 id="general-purpose-registers"><a class="header" href="#general-purpose-registers">General-Purpose Registers</a></h2>
+<h3 id="data-registers"><a class="header" href="#data-registers">Data Registers</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Register</th><th>Name</th><th>Common use</th></tr>
+</thead>
+<tbody>
+<tr><td><code>EAX</code></td><td>Accumulator</td><td>Arithmetic, function return values, syscall number</td></tr>
+<tr><td><code>EBX</code></td><td>Base</td><td>General storage; syscall arg 1 (Linux int 0x80)</td></tr>
+<tr><td><code>ECX</code></td><td>Counter</td><td>Loop counters; syscall arg 2</td></tr>
+<tr><td><code>EDX</code></td><td>Data</td><td>I/O port operations, extended precision; syscall arg 3</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="index-registers"><a class="header" href="#index-registers">Index Registers</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Register</th><th>Name</th><th>Common use</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ESI</code></td><td>Source Index</td><td>Source address for string/memory operations</td></tr>
+<tr><td><code>EDI</code></td><td>Destination Index</td><td>Destination address for string/memory operations</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="pointer-registers"><a class="header" href="#pointer-registers">Pointer Registers</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Register</th><th>Name</th><th>Common use</th></tr>
+</thead>
+<tbody>
+<tr><td><code>EIP</code></td><td>Instruction Pointer</td><td>Address of the <strong>next</strong> instruction to execute — not directly writable; modified by <code>jmp</code>, <code>call</code>, <code>ret</code></td></tr>
+<tr><td><code>ESP</code></td><td>Stack Pointer</td><td>Points to the <strong>top</strong> of the stack (current stack address); decremented by <code>push</code>, incremented by <code>pop</code></td></tr>
+<tr><td><code>EBP</code></td><td>Base Pointer</td><td>Points to the <strong>base of the current stack frame</strong>; used for stable access to local variables and parameters</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="control-registers"><a class="header" href="#control-registers">Control Registers</a></h2>
+<p>Control registers govern processor operation modes. Not directly accessible in user-space programs — require ring 0 (kernel) privilege.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Register</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><code>CR0</code></td><td>System control flags: <strong>PE</strong> (bit 0) enables protected mode; <strong>PG</strong> (bit 31) enables paging; <strong>WP</strong> (bit 16) write-protect</td></tr>
+<tr><td><code>CR1</code></td><td>Reserved</td></tr>
+<tr><td><code>CR2</code></td><td><strong>Page Fault Linear Address</strong> — holds the address that caused the last page fault</td></tr>
+<tr><td><code>CR3</code></td><td><strong>Page Directory Base Register</strong> — physical address of the page directory; used by the MMU for virtual-to-physical address translation</td></tr>
+<tr><td><code>CR4</code></td><td>Extended feature enable: PSE (4 MB pages), PAE (physical address extension), VME, etc.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="segment-registers"><a class="header" href="#segment-registers">Segment Registers</a></h2>
+<p>Segment registers hold 16-bit <strong>segment selectors</strong> — they index into the Global Descriptor Table (GDT) or Local Descriptor Table (LDT) to define memory segments. In modern 32-bit flat-memory Linux programs, most segments cover the entire 4 GB address space and act as a formality.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Register</th><th>Name</th><th>Role</th></tr>
+</thead>
+<tbody>
+<tr><td><code>CS</code></td><td>Code Segment</td><td>Points to the segment containing executable code; determines privilege level (CPL)</td></tr>
+<tr><td><code>DS</code></td><td>Data Segment</td><td>Default segment for data read/write operations</td></tr>
+<tr><td><code>ES</code></td><td>Extra Segment</td><td>Extra segment; used by string instructions as the destination segment</td></tr>
+<tr><td><code>FS</code></td><td>F Segment</td><td>General purpose; used by OS for thread-local storage (TLS) on Linux/Windows</td></tr>
+<tr><td><code>GS</code></td><td>G Segment</td><td>General purpose; used by OS for per-CPU data on Linux</td></tr>
+<tr><td><code>SS</code></td><td>Stack Segment</td><td>Points to the segment containing the current stack</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="eflags-register"><a class="header" href="#eflags-register">EFLAGS Register</a></h2>
+<p>EFLAGS is a 32-bit register where individual bits are <strong>status flags</strong> set/cleared by arithmetic and logic instructions. Conditional jumps read these flags.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Flag</th><th>Bit</th><th>Name</th><th>Set when…</th></tr>
+</thead>
+<tbody>
+<tr><td><code>CF</code></td><td>0</td><td>Carry</td><td>Unsigned overflow / borrow occurred</td></tr>
+<tr><td><code>PF</code></td><td>2</td><td>Parity</td><td>Least-significant byte of result has even number of 1-bits</td></tr>
+<tr><td><code>AF</code></td><td>4</td><td>Auxiliary Carry</td><td>Carry out of bit 3 (used for BCD arithmetic)</td></tr>
+<tr><td><code>ZF</code></td><td>6</td><td>Zero</td><td>Result is zero</td></tr>
+<tr><td><code>SF</code></td><td>7</td><td>Sign</td><td>Result is negative (MSB = 1)</td></tr>
+<tr><td><code>TF</code></td><td>8</td><td>Trap</td><td>Single-step debugging mode</td></tr>
+<tr><td><code>IF</code></td><td>9</td><td>Interrupt Enable</td><td>Maskable interrupts are enabled</td></tr>
+<tr><td><code>DF</code></td><td>10</td><td>Direction</td><td>String operations go high→low (set) or low→high (clear)</td></tr>
+<tr><td><code>OF</code></td><td>11</td><td>Overflow</td><td>Signed overflow occurred</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="register-size-sub-divisions"><a class="header" href="#register-size-sub-divisions">Register size sub-divisions</a></h2>
+<p>Each 32-bit general-purpose register can be accessed in smaller pieces:</p>
+<pre><code> 31          16 15       8 7        0
+ ┌─────────────┬──────────┬─────────┐
+ │   (upper)   │    AH    │   AL    │  ← 8-bit halves of AX
+ │   (upper)   │        AX          │  ← 16-bit
+ │             EAX                  │  ← 32-bit
+ └─────────────────────────────────┘
+</code></pre>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>32-bit</th><th>16-bit</th><th>High 8-bit</th><th>Low 8-bit</th></tr>
+</thead>
+<tbody>
+<tr><td><code>EAX</code></td><td><code>AX</code></td><td><code>AH</code></td><td><code>AL</code></td></tr>
+<tr><td><code>EBX</code></td><td><code>BX</code></td><td><code>BH</code></td><td><code>BL</code></td></tr>
+<tr><td><code>ECX</code></td><td><code>CX</code></td><td><code>CH</code></td><td><code>CL</code></td></tr>
+<tr><td><code>EDX</code></td><td><code>DX</code></td><td><code>DH</code></td><td><code>DL</code></td></tr>
+<tr><td><code>ESI</code></td><td><code>SI</code></td><td>—</td><td>—</td></tr>
+<tr><td><code>EDI</code></td><td><code>DI</code></td><td>—</td><td>—</td></tr>
+<tr><td><code>ESP</code></td><td><code>SP</code></td><td>—</td><td>—</td></tr>
+<tr><td><code>EBP</code></td><td><code>BP</code></td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>In 64-bit mode (x86-64), the general-purpose registers extend to 64 bits and eight additional registers, <code>R8</code>–<code>R15</code>, are available.</p>
+<p>Data registers commonly hold operands, syscall arguments, return values, or general temporary data. Pointer registers hold addresses:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Category</th><th>Register</th><th>Common purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Data</td><td><code>RAX</code></td><td>Syscall number or function return value</td></tr>
+<tr><td>Data</td><td><code>RBX</code></td><td>General-purpose/callee-saved data</td></tr>
+<tr><td>Data</td><td><code>RCX</code></td><td>Fourth syscall/function argument and loop counter</td></tr>
+<tr><td>Data</td><td><code>RDX</code></td><td>Third argument or extended arithmetic operand</td></tr>
+<tr><td>Data</td><td><code>RDI</code></td><td>First argument / destination operand</td></tr>
+<tr><td>Data</td><td><code>RSI</code></td><td>Second argument / source operand</td></tr>
+<tr><td>Data</td><td><code>R8</code>, <code>R9</code></td><td>Fifth and sixth arguments</td></tr>
+<tr><td>Data</td><td><code>R10</code>–<code>R15</code></td><td>Additional general-purpose registers</td></tr>
+<tr><td>Pointer</td><td><code>RBP</code></td><td>Base/current stack-frame pointer</td></tr>
+<tr><td>Pointer</td><td><code>RSP</code></td><td>Top/current stack pointer</td></tr>
+<tr><td>Pointer</td><td><code>RIP</code></td><td>Address of the next instruction</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="x86-64-sub-registers"><a class="header" href="#x86-64-sub-registers">x86-64 sub-registers</a></h3>
+<p>Each 64-bit register exposes smaller sub-registers, so data is not required to fill all 8 bytes:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>64-bit</th><th>32-bit</th><th>16-bit</th><th>8-bit</th></tr>
+</thead>
+<tbody>
+<tr><td><code>RAX</code></td><td><code>EAX</code></td><td><code>AX</code></td><td><code>AL</code></td></tr>
+<tr><td><code>RBX</code></td><td><code>EBX</code></td><td><code>BX</code></td><td><code>BL</code></td></tr>
+<tr><td><code>RCX</code></td><td><code>ECX</code></td><td><code>CX</code></td><td><code>CL</code></td></tr>
+<tr><td><code>RDX</code></td><td><code>EDX</code></td><td><code>DX</code></td><td><code>DL</code></td></tr>
+<tr><td><code>RDI</code></td><td><code>EDI</code></td><td><code>DI</code></td><td><code>DIL</code></td></tr>
+<tr><td><code>RSI</code></td><td><code>ESI</code></td><td><code>SI</code></td><td><code>SIL</code></td></tr>
+<tr><td><code>R8</code></td><td><code>R8D</code></td><td><code>R8W</code></td><td><code>R8B</code></td></tr>
+<tr><td><code>R9</code></td><td><code>R9D</code></td><td><code>R9W</code></td><td><code>R9B</code></td></tr>
+<tr><td><code>RBP</code></td><td><code>EBP</code></td><td><code>BP</code></td><td><code>BPL</code></td></tr>
+<tr><td><code>RSP</code></td><td><code>ESP</code></td><td><code>SP</code></td><td><code>SPL</code></td></tr>
+<tr><td><code>RIP</code></td><td><code>EIP</code></td><td><code>IP</code></td><td><code>IPL</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The name encodes the size: <code>R</code> prefix = 64-bit, <code>E</code> prefix = 32-bit, the base name = 16-bit, and a final <code>L/B</code> name = 8-bit. For example, <code>BX</code> is 16 bits, <code>EBX</code> is 32 bits, and <code>RBX</code> is 64 bits.</p>
+<hr>
+<h1 id="memory--addressing-modes"><a class="header" href="#memory--addressing-modes">Memory &amp; Addressing Modes</a></h1>
+<p>Assembly accesses memory through several addressing modes. Examples shown in AT&amp;T syntax.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mode</th><th>AT&amp;T syntax</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Immediate</strong></td><td><code>$5</code></td><td>The literal value 5</td></tr>
+<tr><td><strong>Register</strong></td><td><code>%eax</code></td><td>Value stored in EAX</td></tr>
+<tr><td><strong>Direct / absolute</strong></td><td><code>0x804a000</code></td><td>Value at that fixed address</td></tr>
+<tr><td><strong>Register indirect</strong></td><td><code>(%eax)</code></td><td>Value at the address stored in EAX</td></tr>
+<tr><td><strong>Base + displacement</strong></td><td><code>4(%eax)</code></td><td>Value at address EAX + 4</td></tr>
+<tr><td><strong>Indexed</strong></td><td><code>(%eax, %ebx)</code></td><td>Value at address EAX + EBX</td></tr>
+<tr><td><strong>Scaled indexed</strong></td><td><code>(%eax, %ebx, 4)</code></td><td>Value at address EAX + EBX×4</td></tr>
+<tr><td><strong>Base + scaled index + displacement</strong></td><td><code>8(%eax, %ebx, 4)</code></td><td>Value at address EAX + EBX×4 + 8</td></tr>
+</tbody>
+</table>
+</div>
+<p>The general form is: <code>displacement(base, index, scale)</code> → <code>base + index * scale + displacement</code></p>
+<p>Scale must be 1, 2, 4, or 8 (matching byte, word, dword, qword element sizes).</p>
+<pre><code class="language-asm">movl (%eax), %ebx          # ebx = memory[eax]
+movl 4(%esp), %eax         # eax = memory[esp + 4]  (second stack slot)
+movl (%eax, %ecx, 4), %edx # edx = memory[eax + ecx*4]  (array indexing)
+</code></pre>
+<p>On x86-64, an address is 64 bits and usually ranges from <code>0x0</code> through <code>0xffffffffffffffff</code>. The virtual address space is divided into regions such as the stack and heap, each with its own permissions. Memory operands are typically resolved through immediate, register, direct, indirect, or stack addressing; more indirect access is more expensive to fetch.</p>
+<hr>
+<h1 id="address-endianness"><a class="header" href="#address-endianness">Address Endianness</a></h1>
+<p><strong>Endianness</strong> is the byte order used to store and retrieve multi-byte values in memory.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Endianness</th><th>Storage at increasing addresses</th></tr>
+</thead>
+<tbody>
+<tr><td>Little-endian</td><td>Least-significant byte first: <code>77 66 55 44 33 22 11 00</code></td></tr>
+<tr><td>Big-endian</td><td>Most-significant byte first: <code>00 11 22 33 44 55 66 77</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>For example, the value <code>0x0011223344556677</code> is stored as <code>77 66 55 44 33 22 11 00</code> on an x86 little-endian processor. The same bytes must be read with the same endianness or they produce a different value.</p>
+<p>x86 and x86-64 use little-endian byte order. When pushing a multi-byte value or string in assembly, account for this ordering; for example, the bytes of <code>Hello</code> may be pushed in reverse as <code>o l l e H</code>.</p>
+<hr>
+<h1 id="data-types"><a class="header" href="#data-types">Data Types</a></h1>
+<p>x86 instructions operate on sized operands. Both operands in an operation should have compatible sizes.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Type</th><th>Size</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td>Byte</td><td>8 bits / 1 byte</td><td><code>0xab</code></td></tr>
+<tr><td>Word</td><td>16 bits / 2 bytes</td><td><code>0xabcd</code></td></tr>
+<tr><td>Double word (dword)</td><td>32 bits / 4 bytes</td><td><code>0xabcdef12</code></td></tr>
+<tr><td>Quad word (qword)</td><td>64 bits / 8 bytes</td><td><code>0xabcdef1234567890</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Sub-registers map naturally to these types:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Sub-register</th><th>Data type</th></tr>
+</thead>
+<tbody>
+<tr><td><code>AL</code>, <code>BL</code>, <code>CL</code>, <code>DL</code>, or another 8-bit register</td><td>byte</td></tr>
+<tr><td><code>AX</code>, <code>BX</code>, <code>CX</code>, <code>DX</code>, or another 16-bit register</td><td>word</td></tr>
+<tr><td><code>EAX</code>, <code>EBX</code>, <code>ECX</code>, <code>EDX</code>, or another 32-bit register</td><td>dword</td></tr>
+<tr><td><code>RAX</code>, <code>RBX</code>, <code>RCX</code>, <code>RDX</code>, or another 64-bit register</td><td>qword</td></tr>
+</tbody>
+</table>
+</div>
+<p>Do not use a byte-sized variable with <code>RAX</code>; use <code>AL</code> for a 1-byte operand. AT&amp;T assembly suffixes encode the size: <code>b</code> = byte, <code>w</code> = word, <code>l</code> = dword, and <code>q</code> = qword.</p>
+<hr>
+<h1 id="program-sections"><a class="header" href="#program-sections">Program Sections</a></h1>
+<p>A GAS (AT&amp;T) source file is organized into sections:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Section</th><th>Directive</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Code</td><td><code>.section .text</code></td><td>Executable instructions; read-only at runtime</td></tr>
+<tr><td>Initialized data</td><td><code>.section .data</code></td><td>Global/static variables with initial values</td></tr>
+<tr><td>Uninitialized data</td><td><code>.section .bss</code></td><td>Global/static variables zero-initialized by the OS; no space in binary</td></tr>
+<tr><td>Read-only data</td><td><code>.section .rodata</code></td><td>String literals and constants</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-asm">.section .data
+message:    .ascii "Hello, World!\n"   # initialized string
+counter:    .long 0                     # 32-bit integer initialized to 0
+
+.section .bss
+buffer:     .space 256                  # 256 bytes of zero-initialized space
+
+.section .text
+.global _start
+_start:
+    # code here
+</code></pre>
+<p><code>.global _start</code> makes the <code>_start</code> symbol visible to the linker. The linker requires this as the program entry point when not using the C runtime.</p>
+<hr>
+<h1 id="nasm-file-structure"><a class="header" href="#nasm-file-structure">NASM File Structure</a></h1>
+<p>A NASM (Intel syntax) source file is line-based: each line can hold a <strong>label</strong>, an <strong>instruction</strong>, and its <strong>operands</strong>, and the file is processed top to bottom. Labels can be referenced by instructions and directives.</p>
+<pre><code class="language-nasm">        global  _start
+
+        section .data
+message: db      "Hello HTB Academy!"
+
+        section .text
+_start:
+        mov     rax, 1          ; sys_write
+        mov     rdi, 1          ; fd = stdout
+        mov     rsi, message    ; buffer
+        mov     rdx, 18         ; length
+        syscall
+
+        mov     rax, 60         ; sys_exit
+        mov     rdi, 0          ; exit code 0
+        syscall
+</code></pre>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Part</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>global _start</code></td><td>Directive: start executing at the <code>_start</code> label</td></tr>
+<tr><td><code>section .data</code></td><td>Data section; holds variables (loaded into the data segment before execution starts)</td></tr>
+<tr><td><code>section .text</code></td><td>Text section; holds all code to execute (loaded into the text segment)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="directives"><a class="header" href="#directives">Directives</a></h2>
+<p><code>global _start</code> tells the machine to begin processing instructions at the <code>_start</code> label. By convention <code>_start</code> is the first label in <code>.text</code>; other labels in <code>.text</code> can be defined for loops and functions.</p>
+<h2 id="variables-data"><a class="header" href="#variables-data">Variables (<code>.data</code>)</a></h2>
+<p>Variables can be labeled and referenced later. Define them with <code>db</code> (bytes), <code>dw</code> (words), <code>dd</code> (dwords), <code>dq</code> (qwords), etc.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Example</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>db 0x0a</code></td><td>The byte <code>0x0a</code> (newline)</td></tr>
+<tr><td><code>message db 0x41, 0x42, 0x43, 0x0a</code></td><td>Label <code>message</code> =&gt; <code>ABC\n</code></td></tr>
+<tr><td><code>message db "Hello World!", 0x0a</code></td><td>Label <code>message</code> =&gt; <code>Hello World!\n</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>equ</code> defines a constant (cannot be changed later). With the <code>$</code> token (current location in the section) it can compute a string length:</p>
+<pre><code class="language-nasm">section .data
+    message db "Hello World!", 0x0a
+    length  equ $-message
+</code></pre>
+<p><code>$</code> is the current offset from the start of the section; since <code>message</code> is at the start of <code>.data</code>, <code>$-message</code> equals the string length. Only use it this way for length calculation.</p>
+<h2 id="code-text"><a class="header" href="#code-text">Code (<code>.text</code>)</a></h2>
+<p>Instructions are loaded into the text segment and executed one after another, starting at <code>_start</code>.</p>
+<h2 id="memory-protections"><a class="header" href="#memory-protections">Memory protections</a></h2>
+<ul>
+<li><strong>Text segment</strong>: read-only and executable. Variables can’t be written to it.</li>
+<li><strong>Data segment</strong>: read/write but <strong>not</strong> executable. Code placed here can’t run.</li>
+</ul>
+<p>This separation is a mitigation against buffer overflows and other binary exploitation.</p>
+<blockquote>
+<p><strong>Tip:</strong> Comment code with <code>;</code>. It saves time when revisiting code later.</p>
+</blockquote>
+<hr>
+<h1 id="data-directives"><a class="header" href="#data-directives">Data Directives</a></h1>
+<p>Use these directives inside <code>.data</code> or <code>.bss</code> to reserve and initialize storage:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Directive</th><th>Size</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>.byte</code></td><td>1 byte</td><td>8-bit value(s)</td></tr>
+<tr><td><code>.word</code></td><td>2 bytes</td><td>16-bit value(s)</td></tr>
+<tr><td><code>.long</code></td><td>4 bytes</td><td>32-bit value(s)</td></tr>
+<tr><td><code>.quad</code></td><td>8 bytes</td><td>64-bit value(s)</td></tr>
+<tr><td><code>.ascii</code></td><td>n bytes</td><td>String — <strong>no</strong> null terminator</td></tr>
+<tr><td><code>.asciz</code></td><td>n+1 bytes</td><td>String <strong>with</strong> null terminator (<code>\0</code>)</td></tr>
+<tr><td><code>.space n</code></td><td>n bytes</td><td>Allocate n bytes, zero-initialized</td></tr>
+<tr><td><code>.fill n, size, val</code></td><td>varies</td><td>Fill n copies of <code>val</code> at <code>size</code> bytes each</td></tr>
+<tr><td><code>.equ name, val</code></td><td>—</td><td>Define a symbolic constant (no storage)</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-asm">.section .data
+num:     .long 42
+pi:      .long 0x40490FDB     # IEEE 754 float for pi (approx)
+msg:     .asciz "hello\n"     # null-terminated
+arr:     .long 1, 2, 3, 4, 5  # array of five 32-bit integers
+
+.equ STDIN, 0
+.equ STDOUT, 1
+.equ SYS_EXIT, 1
+.equ SYS_WRITE, 4
+</code></pre>
+<hr>
+<h1 id="instructions"><a class="header" href="#instructions">Instructions</a></h1>
+<h2 id="data-movement"><a class="header" href="#data-movement">Data Movement</a></h2>
+<p>Data movement instructions copy values, exchange operands, and calculate addresses. Intel syntax writes <code>destination, source</code>; AT&amp;T syntax writes <code>source, destination</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Operation</th><th>Intel (NASM)</th><th>AT&amp;T (GAS)</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Copy / load</td><td><code>mov rax, 1</code></td><td><code>movq $1, %rax</code></td><td>Copy an immediate, register, or memory value to the destination.</td></tr>
+<tr><td>Address calculation</td><td><code>lea rax, [rsp+8]</code></td><td><code>leaq 8(%rsp), %rax</code></td><td>Calculate the effective address; do not read memory at that address.</td></tr>
+<tr><td>Exchange</td><td><code>xchg rax, rbx</code></td><td><code>xchgq %rax, %rbx</code></td><td>Swap operands. A memory form with a register is implicitly locked; register-to-register exchange is not a memory-atomic operation.</td></tr>
+<tr><td>Push / pop</td><td><code>push rax</code> / <code>pop rax</code></td><td><code>pushq %rax</code> / <code>popq %rax</code></td><td>Store a value on the stack / retrieve the top stack value.</td></tr>
+<tr><td>Zero extension</td><td><code>movzx eax, byte [rdi]</code></td><td><code>movzbl (%rdi), %eax</code></td><td>Copy a smaller unsigned value and fill the upper destination bits with zero.</td></tr>
+<tr><td>Sign extension</td><td><code>movsx eax, byte [rdi]</code></td><td><code>movsbl (%rdi), %eax</code></td><td>Copy a smaller signed value while extending its sign bit.</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-asm">movl  $10, %eax              # eax = 10
+movl  %eax, %ebx             # copy eax into ebx; eax is unchanged
+leal  4(%eax), %ecx          # ecx = eax + 4; calculate an address, do not load memory
+leal  (%eax, %ebx, 4), %edx  # edx = eax + ebx*4
+xchgl %eax, %ebx             # exchange eax and ebx
+</code></pre>
+<h3 id="registers-immediates-and-operand-sizes"><a class="header" href="#registers-immediates-and-operand-sizes">Registers, immediates, and operand sizes</a></h3>
+<p><code>mov</code> copies its source; it does not erase or otherwise change the source operand. The destination register or an explicit memory-size qualifier determines the width of the operation, and the operands must have compatible sizes. A normal <code>mov</code> cannot copy directly from one memory location to another: use a register as an intermediate.</p>
+<pre><code class="language-nasm">mov rax, 1       ; load the immediate value 1 into RAX
+mov al, 1        ; change only the low 8 bits of RAX
+mov eax, 1       ; set EAX to 1 and zero the upper 32 bits of RAX
+</code></pre>
+<p>In 64-bit mode, writing a 32-bit general-purpose register such as <code>EAX</code> zeroes the upper half of its corresponding 64-bit register (<code>RAX</code>). An 8-bit write such as <code>mov al, 1</code> does not: it preserves all other bits in <code>RAX</code>. Therefore, <code>mov al, 1</code> is not interchangeable with <code>mov rax, 1</code> unless the upper bits are known or irrelevant.</p>
+<p>Use the smallest operand width that matches the data and the operation. For example, <code>mov bl, 1</code> encodes in fewer bytes than loading an immediate into <code>RBX</code>. The exact encoding and length depend on the instruction form; <code>mov rax, 1</code> may use a sign-extended 32-bit immediate encoding, while a full 64-bit immediate requires a larger encoding. Register width describes the operation, not a requirement that every encoded immediate occupy that many bytes.</p>
+<h3 id="register-values-and-memory-contents"><a class="header" href="#register-values-and-memory-contents">Register values and memory contents</a></h3>
+<p>A register used without brackets is its current value. In a memory operand, brackets mean to access the memory at the calculated address. In AT&amp;T syntax, parentheses around a register express the same kind of memory access.</p>
+<pre><code class="language-nasm">mov rax, rsp       ; copy the stack pointer address into RAX
+mov rax, [rsp]     ; load the qword stored at the address in RSP
+mov rax, [rsp+8]   ; load the qword eight bytes above the address in RSP
+</code></pre>
+<p>The offset is measured in bytes. Brackets mean dereference; they do not mean “the final value” in an abstract sense—the instruction reads exactly the number of bytes specified by the destination width. If the width cannot be inferred, specify it explicitly, for example <code>mov byte [rdi], 1</code> or <code>mov qword [rdi], 1</code>. An assembler or disassembler may display an inferred size as <code>BYTE PTR</code> or <code>QWORD PTR</code>.</p>
+<h3 id="calculating-addresses-with-lea"><a class="header" href="#calculating-addresses-with-lea">Calculating addresses with <code>lea</code></a></h3>
+<p><code>lea</code> (Load Effective Address) computes the address expression in its source operand and puts that number in a register. Despite the brackets used in Intel syntax, it does not read from memory.</p>
+<pre><code class="language-nasm">lea rax, [rsp]       ; RAX = RSP
+lea rax, [rsp+8]     ; RAX = RSP + 8
+mov rax, [rsp+8]     ; RAX = the qword stored at address RSP + 8
+</code></pre>
+<p>For a simple register address, <code>mov rax, rsp</code> and <code>lea rax, [rsp]</code> produce the same register value. <code>lea</code> is useful when an address includes an offset or scaled index, such as <code>lea rax, [rdi+rsi*4+8]</code>. Conversely, <code>mov rax, [rdi+8]</code> reads memory at that address. To obtain the address of a label in position-independent x86-64 code, use an appropriate RIP-relative form such as <code>lea rdi, [rel message]</code> in NASM.</p>
+<h3 id="example-initializing-registers-and-exchanging-values"><a class="header" href="#example-initializing-registers-and-exchanging-values">Example: initializing registers and exchanging values</a></h3>
+<pre><code class="language-nasm">global _start
+
+section .text
+_start:
+    mov rax, 0       ; F0
+    mov rbx, 1       ; F1
+    xchg rax, rbx    ; RAX = 1, RBX = 0
+</code></pre>
+<p>At each step, the destination value changes while the source of a <code>mov</code> remains intact. <code>xchg</code> is different: both operands receive the other operand’s original value. In a disassembly, <code>mov rax, 0</code> may appear as <code>mov eax, 0</code>; writing EAX also clears the upper half of RAX, so the resulting 64-bit register value is still zero.</p>
+<h2 id="arithmetic"><a class="header" href="#arithmetic">Arithmetic</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mnemonic (AT&amp;T)</th><th>Operation</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>addl src, dst</code></td><td><code>dst = dst + src</code></td><td>Sets CF, ZF, SF, OF</td></tr>
+<tr><td><code>subl src, dst</code></td><td><code>dst = dst - src</code></td><td>Sets CF, ZF, SF, OF</td></tr>
+<tr><td><code>incl dst</code></td><td><code>dst = dst + 1</code></td><td>Does <strong>not</strong> set CF</td></tr>
+<tr><td><code>decl dst</code></td><td><code>dst = dst - 1</code></td><td>Does <strong>not</strong> set CF</td></tr>
+<tr><td><code>negl dst</code></td><td><code>dst = -dst</code></td><td>Two’s complement negation</td></tr>
+<tr><td><code>imull src, dst</code></td><td><code>dst = dst * src</code></td><td>Signed multiply (2-operand form)</td></tr>
+<tr><td><code>mull src</code></td><td><code>edx:eax = eax * src</code></td><td>Unsigned multiply — result in EDX:EAX</td></tr>
+<tr><td><code>imull src</code></td><td><code>edx:eax = eax * src</code></td><td>Signed multiply — result in EDX:EAX</td></tr>
+<tr><td><code>divl src</code></td><td><code>eax = edx:eax / src; edx = remainder</code></td><td>Unsigned divide — dividend in EDX:EAX, zero-extend: <code>xorl %edx, %edx</code> before dividing</td></tr>
+<tr><td><code>idivl src</code></td><td><code>eax = edx:eax / src; edx = remainder</code></td><td>Signed divide — sign-extend EAX into EDX:EAX using <code>cdq</code> first</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-asm">movl  $10, %eax
+addl  $5,  %eax          # eax = 15
+subl  $3,  %eax          # eax = 12
+imull $4,  %eax          # eax = 48
+
+movl  $100, %eax
+movl  $7,   %ecx
+xorl  %edx, %edx         # zero-extend eax into edx:eax for unsigned divide
+divl  %ecx               # eax = 14 (quotient), edx = 2 (remainder)
+</code></pre>
+<h3 id="unary-and-binary-instructions-intelnasm-x86-64"><a class="header" href="#unary-and-binary-instructions-intelnasm-x86-64">Unary and binary instructions (Intel/NASM, x86-64)</a></h3>
+<p>Arithmetic instructions are processed by the ALU. They fall into two groups: <strong>unary</strong> (one operand) and <strong>binary</strong> (two operands). The result is always stored in the destination operand; the source is unaffected.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Instruction</th><th>Description</th><th>Example (start: <code>rax = 1</code>, <code>rbx = 1</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td><code>inc</code></td><td>Increment by 1</td><td><code>inc rax</code> -&gt; <code>rax = 2</code></td></tr>
+<tr><td><code>dec</code></td><td>Decrement by 1</td><td><code>dec rax</code> -&gt; <code>rax = 0</code></td></tr>
+<tr><td><code>add</code></td><td>Add both operands</td><td><code>add rax, rbx</code> -&gt; <code>rax = 2</code></td></tr>
+<tr><td><code>sub</code></td><td>Subtract source from destination</td><td><code>sub rax, rbx</code> -&gt; <code>rax = 0</code></td></tr>
+<tr><td><code>imul</code></td><td>Multiply both operands</td><td><code>imul rax, rbx</code> -&gt; <code>rax = 1</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Adding is the core step of the Fibonacci sequence (<code>Fn = Fn-1 + Fn-2</code>). Initializing with <code>inc</code> instead of moving an immediate <code>1</code>:</p>
+<pre><code class="language-nasm">global  _start
+section .text
+_start:
+    mov al, 0      ; al instead of rax for efficiency
+    mov bl, 0
+    inc bl         ; rbx = 1
+    add rax, rbx   ; rax = 0 + 1 = 1
+</code></pre>
+<p>Step through it in GDB (<code>b _start</code>, <code>r</code>, <code>si</code>) to watch <code>rbx</code> go from <code>0x0</code> to <code>0x1</code> after <code>inc</code>, and <code>rax</code> become <code>0x1</code> after <code>add</code>. Try appending <code>sub</code> and <code>imul</code> to see how they behave.</p>
+<h2 id="logical"><a class="header" href="#logical">Logical</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mnemonic (AT&amp;T)</th><th>Operation</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>andl src, dst</code></td><td><code>dst = dst &amp; src</code></td><td>Bitwise AND; clears OF, CF</td></tr>
+<tr><td><code>orl src, dst</code></td><td><code>dst = dst | src</code></td><td>Bitwise OR</td></tr>
+<tr><td><code>xorl src, dst</code></td><td><code>dst = dst ^ src</code></td><td>Bitwise XOR; <code>xorl %eax, %eax</code> is the canonical way to zero a register</td></tr>
+<tr><td><code>notl dst</code></td><td><code>dst = ~dst</code></td><td>Bitwise NOT (one’s complement)</td></tr>
+<tr><td><code>testl src, dst</code></td><td><code>dst &amp; src</code> (set flags only)</td><td>AND without storing result — used to check bits or test for zero</td></tr>
+<tr><td><code>cmpl src, dst</code></td><td><code>dst - src</code> (set flags only)</td><td>Subtract without storing result — sets flags for conditional jumps</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-asm">xorl  %eax, %eax         # eax = 0  (faster than movl $0, %eax)
+movl  $0xFF, %ebx
+andl  $0x0F, %ebx        # ebx = 0x0F  (mask lower nibble)
+testl %eax, %eax         # set ZF if eax == 0
+cmpl  $10,   %ecx        # compare ecx to 10; sets flags for je/jl/jg etc.
+</code></pre>
+<h3 id="bitwise-instructions-intelnasm-x86-64"><a class="header" href="#bitwise-instructions-intelnasm-x86-64">Bitwise instructions (Intel/NASM, x86-64)</a></h3>
+<p>These operate on each bit of the value. Examples assume <code>rax = 1</code> (<code>00000001</code>) and <code>rbx = 2</code> (<code>00000010</code>).</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Instruction</th><th>Description</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td><code>not</code></td><td>Invert all bits (0-&gt;1, 1-&gt;0)</td><td><code>not rax</code> -&gt; <code>11111110</code></td></tr>
+<tr><td><code>and</code></td><td>1 only if both bits are 1</td><td><code>and rax, rbx</code> -&gt; <code>00000000</code></td></tr>
+<tr><td><code>or</code></td><td>1 if either bit is 1</td><td><code>or rax, rbx</code> -&gt; <code>00000011</code></td></tr>
+<tr><td><code>xor</code></td><td>1 if the bits differ, 0 if the same</td><td><code>xor rax, rbx</code> -&gt; <code>00000011</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>xor</code> is the most commonly used. XORing a register with itself zeroes every bit, so <code>xor rax, rax</code> is the most efficient way to set <code>rax = 0</code>. Rewriting the Fibonacci start:</p>
+<pre><code class="language-nasm">global  _start
+
+section .text
+_start:
+    xor rax, rax   ; rax = 0
+    xor rbx, rbx   ; rbx = 0
+    inc rbx        ; rbx = 1
+    add rax, rbx   ; rax = 1
+</code></pre>
+<p>This performs the same operations as the <code>mov</code> version, more efficiently. In GDB, the disassembly shows <code>xor eax, eax</code> (writing a 32-bit register clears the upper half), and the final values are <code>rax = 0x1</code>, <code>rbx = 0x1</code>. Execution runs past the end of the code because there is no exit syscall yet, which shows up as junk instructions such as <code>add BYTE PTR [rax], al</code>.</p>
+<h2 id="shift--rotate"><a class="header" href="#shift--rotate">Shift &amp; Rotate</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Mnemonic (AT&amp;T)</th><th>Operation</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>shll $n, dst</code></td><td><code>dst = dst &lt;&lt; n</code></td><td>Logical (unsigned) left shift; fills with 0</td></tr>
+<tr><td><code>shrl $n, dst</code></td><td><code>dst = dst &gt;&gt; n</code></td><td>Logical (unsigned) right shift; fills with 0</td></tr>
+<tr><td><code>sarl $n, dst</code></td><td><code>dst = dst &gt;&gt; n</code></td><td>Arithmetic right shift; sign-extends (preserves sign)</td></tr>
+<tr><td><code>roll $n, dst</code></td><td>Rotate left n bits</td><td>Bit shifted out wraps to the other end</td></tr>
+<tr><td><code>rorl $n, dst</code></td><td>Rotate right n bits</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p>Shift by a variable amount using <code>%cl</code>:</p>
+<pre><code class="language-asm">movl  $1, %eax
+shll  $3, %eax           # eax = 8  (1 &lt;&lt; 3; multiply by 8)
+shrl  $1, %eax           # eax = 4  (divide by 2, unsigned)
+movb  $2, %cl
+shll  %cl, %eax          # eax = eax &lt;&lt; 2  (variable shift)
+</code></pre>
+<h2 id="control-flow"><a class="header" href="#control-flow">Control Flow</a></h2>
+<h3 id="unconditional-jump"><a class="header" href="#unconditional-jump">Unconditional jump</a></h3>
+<p>The <code>jmp</code> instruction transfers execution directly to its target. It is unconditional: the jump is taken every time, and unlike <code>loop</code>, it does not decrement <code>RCX</code> or otherwise treat a register as a counter.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Instruction</th><th>Effect</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmp label</code></td><td>Always continue execution at <code>label</code></td><td><code>jmp loopFib</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-asm">jmp label                # jump to label (near, relative)
+jmp *%eax                # indirect jump — jump to address in eax
+</code></pre>
+<p>For example, replacing <code>loop loopFib</code> with <code>jmp loopFib</code> makes the Fibonacci body repeat indefinitely:</p>
+<pre><code class="language-nasm">global _start
+
+section .text
+_start:
+    xor rax, rax
+    xor rbx, rbx
+    inc rbx
+    mov rcx, 10
+loopFib:
+    add rax, rbx
+    xchg rax, rbx
+    jmp loopFib
+</code></pre>
+<p><code>RCX</code> remains <code>10</code> because <code>jmp</code> never changes it. The Fibonacci values continue to advance, eventually wrapping modulo 2^64 in these 64-bit registers. This behaves like an infinite <code>while (true)</code> loop unless another control-flow instruction exits it or an external event interrupts the process. Use a conditional jump or a counted <code>loop</code> when execution must stop after a condition or a fixed number of iterations. In GDB, a breakpoint at <code>loopFib</code> allows you to inspect successive register values; continuing without a stopping condition will keep the program running.</p>
+<h3 id="conditional-branching-and-flags"><a class="header" href="#conditional-branching-and-flags">Conditional branching and flags</a></h3>
+<p>Conditional jumps (<code>Jcc</code>) transfer control only when their condition code is true. The condition is evaluated from status flags in <code>RFLAGS</code> (or its 32-bit sub-register, <code>EFLAGS</code>); it is not evaluated directly from the operands. Instructions such as <code>cmp</code>, <code>test</code>, and arithmetic operations set flags, and a conditional jump reads them. Avoid inserting another flag-changing instruction between the comparison and its jump.</p>
+<p><code>cmp destination, source</code> sets flags as if it subtracted the source from the destination, without saving the result or changing either operand. <code>test</code> sets flags from a bitwise AND without saving the result. For example, <code>cmp rbx, 10</code> compares <code>RBX</code> with 10 by setting flags for <code>RBX - 10</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Flag</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ZF</code> (Zero)</td><td>The previous result was zero; for <code>cmp</code>, the operands were equal</td></tr>
+<tr><td><code>SF</code> (Sign)</td><td>The sign bit of the previous result is set</td></tr>
+<tr><td><code>CF</code> (Carry)</td><td>Unsigned carry or borrow; used by unsigned comparisons</td></tr>
+<tr><td><code>OF</code> (Overflow)</td><td>Signed arithmetic overflow</td></tr>
+<tr><td><code>PF</code> (Parity)</td><td>The low byte of the result has even parity</td></tr>
+</tbody>
+</table>
+</div>
+<p>Flags have instruction-specific behavior: not every instruction sets every flag, and some flags may be preserved or undefined. In particular, <code>SF</code> alone is not enough to determine whether a signed comparison is less than: signed conditions use <code>SF</code> together with <code>OF</code>.</p>
+<p>Common condition codes include:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Instruction</th><th>Condition</th><th>Typical meaning after <code>cmp destination, source</code></th></tr>
+</thead>
+<tbody>
+<tr><td><code>jz</code> / <code>je</code></td><td><code>ZF = 1</code></td><td>Zero / equal</td></tr>
+<tr><td><code>jnz</code> / <code>jne</code></td><td><code>ZF = 0</code></td><td>Not zero / not equal</td></tr>
+<tr><td><code>js</code></td><td><code>SF = 1</code></td><td>Result has its sign bit set</td></tr>
+<tr><td><code>jns</code></td><td><code>SF = 0</code></td><td>Result sign bit is clear</td></tr>
+<tr><td><code>jl</code></td><td><code>SF != OF</code></td><td>Signed less than</td></tr>
+<tr><td><code>jle</code></td><td><code>ZF = 1</code> or <code>SF != OF</code></td><td>Signed less than or equal</td></tr>
+<tr><td><code>jg</code></td><td><code>ZF = 0</code> and <code>SF = OF</code></td><td>Signed greater than</td></tr>
+<tr><td><code>jge</code></td><td><code>SF = OF</code></td><td>Signed greater than or equal</td></tr>
+<tr><td><code>jb</code> / <code>jc</code></td><td><code>CF = 1</code></td><td>Unsigned below / carry</td></tr>
+<tr><td><code>jbe</code></td><td><code>CF = 1</code> or <code>ZF = 1</code></td><td>Unsigned below or equal</td></tr>
+<tr><td><code>ja</code></td><td><code>CF = 0</code> and <code>ZF = 0</code></td><td>Unsigned above</td></tr>
+<tr><td><code>jae</code> / <code>jnc</code></td><td><code>CF = 0</code></td><td>Unsigned above or equal / no carry</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>je</code> and <code>jz</code> are aliases, as are <code>jne</code> and <code>jnz</code>; choose the name that best describes the intent. Signed comparisons use conditions such as <code>jl</code> and <code>jge</code>; unsigned comparisons use conditions such as <code>jb</code> and <code>ja</code>.</p>
+<p>Conditional behavior is also available with other instruction families:</p>
+<pre><code class="language-nasm">cmovz rax, rbx         ; copy RBX to RAX only if ZF = 1
+setl al                ; set AL to 1 if signed-less condition is true, else 0
+movzx eax, al          ; optional: zero-extend that byte result to EAX
+</code></pre>
+<p><code>CMOVcc</code> conditionally copies a register or memory source into a register destination. <code>SETcc</code> writes exactly one byte, so use an 8-bit register such as <code>AL</code> (or a byte-sized memory operand), not <code>RAX</code>.</p>
+<h4 id="counted-loop-with-dec-and-jnz"><a class="header" href="#counted-loop-with-dec-and-jnz">Counted loop with <code>dec</code> and <code>jnz</code></a></h4>
+<p><code>loop label</code> can be written as <code>dec rcx</code> followed immediately by <code>jnz label</code> when using a 64-bit counter. <code>dec</code> updates <code>ZF</code>; <code>jnz</code> branches while <code>ZF</code> is clear. Unlike the <code>loop</code> instruction, <code>dec</code> modifies flags (except <code>CF</code>), so the flags after this sequence describe the decrement.</p>
+<pre><code class="language-asm">global _start
+
+section .text
+_start:
+    xor rax, rax
+    xor rbx, rbx
+    inc rbx
+    mov rcx, 10
+loopFib:
+    add rax, rbx
+    xchg rax, rbx
+    dec rcx
+    jnz loopFib
+
+    mov rax, 60           ; Linux x86-64 exit syscall
+    xor rdi, rdi
+    syscall
+</code></pre>
+<p>For ten iterations the final pair is <code>RAX = 55</code>, <code>RBX = 89</code>, and <code>RCX = 0</code>. On the final pass, <code>dec rcx</code> sets <code>ZF</code>; <code>jnz</code> then falls through because the counter reached zero.</p>
+<h4 id="branching-on-a-fibonacci-value"><a class="header" href="#branching-on-a-fibonacci-value">Branching on a Fibonacci value</a></h4>
+<p>To keep advancing while the current value in <code>RBX</code> is less than 10, compare it with 10 and use the signed-less condition <code>jl</code>. The comparison does not change <code>RBX</code>:</p>
+<pre><code class="language-nasm">global _start
+
+section .text
+_start:
+    xor rax, rax
+    xor rbx, rbx
+    inc rbx
+loopFib:
+    add rax, rbx
+    xchg rax, rbx
+    cmp rbx, 10
+    jl loopFib            ; repeat while signed RBX &lt; 10
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+</code></pre>
+<p>Here <code>RBX</code> advances through <code>1, 2, 3, 5, 8, 13</code>; the comparison at 13 makes <code>jl</code> fall through. <code>js</code> would only test whether the subtraction result’s sign bit is set and is not a generally correct signed-less-than test, because signed overflow can make <code>SF</code> differ from the actual comparison result.</p>
+<p>For a fixed iteration count, <code>loop</code> is compact. <code>dec</code>/<code>jnz</code> makes the counter and flag test explicit. A <code>cmp</code> followed by a conditional jump is useful when the stopping condition depends on a value rather than a predetermined count.</p>
+<h3 id="call-and-return"><a class="header" href="#call-and-return">Call and return</a></h3>
+<pre><code class="language-asm">call function            # push EIP (return address) onto stack, jump to function
+ret                      # pop return address from stack into EIP
+</code></pre>
+<h3 id="loop-instruction"><a class="header" href="#loop-instruction">Loop instruction</a></h3>
+<p>The x86 <code>loop</code> instruction is a compact counted loop. In 64-bit mode it implicitly uses <code>RCX</code>: it decrements the counter, then jumps to its target if the result is not zero. In 32-bit mode it uses <code>ECX</code>. Set the counter to a positive iteration count before entering the loop; a starting value of zero wraps to the register’s maximum value when decremented.</p>
+<pre><code class="language-asm">mov rcx, 3
+exampleLoop:
+    ; loop body
+    loop exampleLoop     ; decrement rcx; jump if rcx != 0
+</code></pre>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Instruction</th><th>Effect</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td><code>mov rcx, x</code></td><td>Set the loop counter to <code>x</code></td><td><code>mov rcx, 3</code></td></tr>
+<tr><td><code>loop label</code></td><td>Decrement <code>rcx</code>; jump to <code>label</code> if it is nonzero</td><td><code>loop exampleLoop</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>loop</code> does not modify the flags. Conceptually, it combines a decrement and a nonzero test, but unlike <code>dec rcx</code> followed by <code>jnz</code>, it uses the counter register implicitly.</p>
+<h4 id="fibonacci-loop"><a class="header" href="#fibonacci-loop">Fibonacci loop</a></h4>
+<p>Keep two consecutive Fibonacci values in <code>RAX</code> and <code>RBX</code>. Each pass adds them, then exchanges the registers so the pair advances:</p>
+<pre><code class="language-nasm">global _start
+
+section .text
+_start:
+    xor rax, rax        ; F0 = 0
+    xor rbx, rbx
+    inc rbx             ; F1 = 1
+    mov rcx, 10
+
+loopFib:
+    add rax, rbx        ; next value
+    xchg rax, rbx       ; advance the pair
+    loop loopFib
+
+    mov rax, 60         ; Linux x86-64 exit syscall
+    xor rdi, rdi
+    syscall
+</code></pre>
+<p>The initial pair is <code>(0, 1)</code>. After each pass it becomes <code>(1, 1)</code>, <code>(1, 2)</code>, <code>(2, 3)</code>, and so on. With ten iterations, the final pair is <code>RAX = 55</code> and <code>RBX = 89</code>; just before the tenth pass, it is <code>RAX = 34</code> and <code>RBX = 55</code>. A breakpoint at <code>loopFib</code> lets you inspect the pair and the remaining <code>RCX</code> count on each pass.</p>
+<hr>
+<h1 id="stack-operations"><a class="header" href="#stack-operations">Stack Operations</a></h1>
+<p>The stack is a <strong>LIFO</strong> (Last In, First Out) region of memory that grows <strong>downward</strong> (toward lower addresses) on x86.</p>
+<pre><code>High addresses
+┌─────────────┐
+│ stack frame │  ← EBP (base of current frame)
+│  saved EBP  │
+│  local vars │
+│  ...        │
+│  top value  │  ← ESP (always points here)
+└─────────────┘
+Low addresses
+</code></pre>
+<ul>
+<li><code>push</code> copies the operand to the top of the stack</li>
+<li><code>pop</code> moves the item at the top of the stack into the operand</li>
+<li><code>RSP</code>/<code>ESP</code> is the top-stack pointer</li>
+<li><code>RBP</code>/<code>EBP</code> is commonly used as a frame/base pointer, but it is not automatically the only possible stack boundary</li>
+</ul>
+<p>In 64-bit code, a register <code>push</code> decrements <code>RSP</code> by 8 and writes the register value at the new top of the stack. A <code>pop</code> reads from <code>[RSP]</code> and increments <code>RSP</code> by 8. In 32-bit code, <code>pushl</code> and <code>popl</code> use 4-byte stack slots. Pushing a value copies it: the source register remains unchanged.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Instruction</th><th>Effect</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td><code>push</code></td><td>Copy a value onto the top of the stack</td><td><code>push rax</code></td></tr>
+<tr><td><code>pop</code></td><td>Remove the top value and copy it to the operand</td><td><code>pop rax</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The stack’s LIFO behavior means that the most recently pushed value is always restored or removed first. For example:</p>
+<pre><code class="language-nasm">push rax
+push rbx
+; RBX is at the top of the stack; RAX is below it
+pop rbx
+pop rax
+</code></pre>
+<p>Restore in the reverse of the push order. This is important because a second push temporarily changes which value is at <code>[RSP]</code>.</p>
+<h3 id="preserving-registers-across-a-function-or-syscall"><a class="header" href="#preserving-registers-across-a-function-or-syscall">Preserving registers across a function or syscall</a></h3>
+<p>Functions and syscalls may overwrite scratch registers. Before calling one, push the register values that must survive. Restore them after the call:</p>
+<pre><code class="language-nasm">global _start
+
+section .text
+_start:
+    xor rax, rax
+    xor rbx, rbx
+    inc rbx
+
+    push rax                ; save in the reverse-restoration order
+    push rbx
+
+    ; call function or execute syscall
+
+    pop rbx                 ; restore the last pushed register first
+    pop rax
+
+loopFib:
+    add rax, rbx
+    xchg rax, rbx
+    cmp rbx, 10
+    jl loopFib
+</code></pre>
+<p>Before the pushes, <code>RAX = 0</code> and <code>RBX = 1</code>. <code>push rax</code> stores zero below <code>push rbx</code>, and <code>push rbx</code> makes one the top-stack value. The register values remain unchanged by both pushes. <code>pop rbx</code> restores one, and <code>pop rax</code> restores zero. At that point <code>[RSP]</code> is back at its original position, provided no extra values were left on the stack.</p>
+<p>The saved values do not need to match the registers’ current contents at restore if the registers were changed intentionally; the stack saves and returns the original copies. Keep the push/pop sequence balanced and avoid restoring a register while the wrong value is at the top.</p>
+<p>The stack is also used for function arguments, return addresses, alignment, saved registers, and local storage. Calling conventions determine exactly which registers and stack slots a caller or callee must preserve.</p>
+<h3 id="standard-function-prologue--epilogue"><a class="header" href="#standard-function-prologue--epilogue">Standard function prologue / epilogue</a></h3>
+<pre><code class="language-asm">function:
+    pushl %ebp           # save caller's base pointer
+    movl  %esp, %ebp     # establish new stack frame
+    subl  $16, %esp      # allocate 16 bytes for local variables
+    # function body
+    # locals accessed as -4(%ebp), -8(%ebp), etc.
+    # caller's args accessed as 8(%ebp), 12(%ebp), etc.
+    movl  %ebp, %esp     # restore stack pointer (deallocate locals)
+    popl  %ebp           # restore caller's base pointer
+    ret                  # return to caller
+</code></pre>
+<p>The <code>enter</code> and <code>leave</code> instructions compress the prologue/epilogue:</p>
+<pre><code class="language-asm">enter $16, $0    # equivalent to: pushl %ebp; movl %esp, %ebp; subl $16, %esp
+leave            # equivalent to: movl %ebp, %esp; popl %ebp
+</code></pre>
+<h3 id="stack-arithmetic-example-from-stackasm"><a class="header" href="#stack-arithmetic-example-from-stackasm">Stack arithmetic example (from stack.asm)</a></h3>
+<pre><code class="language-asm">pushl $10                # push 10; esp -= 4
+pushl $20                # push 20; esp -= 4
+movl (%esp), %eax        # eax = 20  (top of stack)
+addl 4(%esp), %eax       # eax = 20 + 10 = 30
+addl $8, %esp            # pop both values (esp += 8)
+</code></pre>
+<hr>
+<h1 id="system-calls-linux-int-0x80"><a class="header" href="#system-calls-linux-int-0x80">System Calls (Linux int 0x80)</a></h1>
+<p>On 32-bit Linux, system calls are made by:</p>
+<ol>
+<li>Loading the <strong>syscall number</strong> into <code>EAX</code></li>
+<li>Loading arguments into <code>EBX</code>, <code>ECX</code>, <code>EDX</code>, <code>ESI</code>, <code>EDI</code> (in order)</li>
+<li>Executing <code>int $0x80</code> — software interrupt 0x80 switches to kernel mode</li>
+</ol>
+<p>The return value is placed in <code>EAX</code> after the interrupt.</p>
+<h3 id="common-syscalls-ia-32-linux"><a class="header" href="#common-syscalls-ia-32-linux">Common syscalls (IA-32 Linux)</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>EAX</th><th>Name</th><th>EBX</th><th>ECX</th><th>EDX</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><code>exit</code></td><td>exit code</td><td>—</td><td>—</td></tr>
+<tr><td>2</td><td><code>fork</code></td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>3</td><td><code>read</code></td><td>fd</td><td>buffer ptr</td><td>count</td></tr>
+<tr><td>4</td><td><code>write</code></td><td>fd</td><td>buffer ptr</td><td>count</td></tr>
+<tr><td>5</td><td><code>open</code></td><td>filename ptr</td><td>flags</td><td>mode</td></tr>
+<tr><td>6</td><td><code>close</code></td><td>fd</td><td>—</td><td>—</td></tr>
+<tr><td>45</td><td><code>brk</code></td><td>new break addr</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="exit-example"><a class="header" href="#exit-example">Exit example</a></h3>
+<pre><code class="language-asm">movl $1,  %eax       # syscall: exit
+xorl %ebx, %ebx     # exit code 0  (xor is faster than movl $0)
+int  $0x80
+</code></pre>
+<h3 id="write-hello-world-example"><a class="header" href="#write-hello-world-example">Write “Hello, World!” example</a></h3>
+<pre><code class="language-asm">.section .data
+msg:    .asciz "Hello, World!\n"
+len = . - msg                        # '.' is current address; len = length of msg
+
+.section .text
+.global _start
+_start:
+    movl $4,   %eax          # syscall: write
+    movl $1,   %ebx          # fd: stdout (1)
+    leal msg,  %ecx          # pointer to message
+    movl $len, %edx          # number of bytes to write
+    int  $0x80
+
+    movl $1,   %eax          # syscall: exit
+    xorl %ebx, %ebx          # exit code 0
+    int  $0x80
+</code></pre>
+<hr>
+<h1 id="assembling--linking"><a class="header" href="#assembling--linking">Assembling &amp; Linking</a></h1>
+<h2 id="gas-gnu-assembler--att-syntax-s-files"><a class="header" href="#gas-gnu-assembler--att-syntax-s-files">GAS (GNU Assembler) — AT&amp;T syntax, <code>.s</code> files</a></h2>
+<pre><code class="language-bash"># Assemble to object file
+as program.s -o program.o
+
+# Link to executable
+ld program.o -o program
+
+# Or combine with gcc (handles linking for you)
+gcc -m32 -nostdlib program.s -o program
+</code></pre>
+<h2 id="nasm--intel-syntax-asm-files"><a class="header" href="#nasm--intel-syntax-asm-files">NASM — Intel syntax, <code>.asm</code> files</a></h2>
+<pre><code class="language-bash"># Assemble to ELF32 object file
+nasm -f elf32 program.asm -o program.o
+
+# Link
+ld -m elf_i386 program.o -o program
+</code></pre>
+<h2 id="flags-reference"><a class="header" href="#flags-reference">Flags reference</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Flag</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><code>-m32</code></td><td>Compile/link for 32-bit target (on 64-bit host)</td></tr>
+<tr><td><code>-nostdlib</code></td><td>Do not link against C standard library (use for bare <code>_start</code> programs)</td></tr>
+<tr><td><code>-f elf32</code></td><td>NASM: output format = 32-bit ELF</td></tr>
+<tr><td><code>-m elf_i386</code></td><td><code>ld</code>: link for 32-bit ELF</td></tr>
+<tr><td><code>-g</code></td><td>Include debug info (for use with GDB)</td></tr>
+<tr><td><code>-o outfile</code></td><td>Specify output filename</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="debugging-with-gdb"><a class="header" href="#debugging-with-gdb">Debugging with GDB</a></h2>
+<p>GDB can stop a program at selected points, inspect its state, advance one instruction at a time, and change values while the program is paused. These four actions—<strong>break, examine, step, and modify</strong>—are useful for understanding program behavior and diagnosing bugs.</p>
+<pre><code class="language-bash">gcc -m32 -nostdlib -g program.s -o program
+gdb -q ./program
+
+(gdb) break _start         # stop at the entry point
+(gdb) run                  # start the program
+(gdb) info registers       # display register values
+(gdb) x/10xw $esp          # examine 10 words at the stack pointer
+(gdb) stepi                # execute one machine instruction
+</code></pre>
+<hr>
+<h1 id="gnu-debugger-gdb"><a class="header" href="#gnu-debugger-gdb">GNU Debugger (GDB)</a></h1>
+<p>Debugging means finding and removing bugs. Instead of repeatedly editing code, set breakpoints and observe how the program and its data change between them. In assembly, breakpoints are set at the <strong>memory addresses</strong> where the machine code is loaded. GDB is the standard debugger for Linux binaries (alternatives: Radare, Hopper, EDB, IDA Pro; on Windows: Immunity Debugger, WinDbg).</p>
+<h2 id="installation"><a class="header" href="#installation">Installation</a></h2>
+<pre><code class="language-bash">sudo apt-get update
+sudo apt-get install gdb
+</code></pre>
+<p><strong>GEF</strong> is a free, maintained GDB plugin built for reverse engineering and binary exploitation:</p>
+<pre><code class="language-bash">wget -O ~/.gdbinit-gef.py -q https://gef.blah.cat/py
+echo source ~/.gdbinit-gef.py &gt;&gt; ~/.gdbinit
+</code></pre>
+<h2 id="getting-started"><a class="header" href="#getting-started">Getting started</a></h2>
+<pre><code class="language-bash">gdb -q ./helloWorld            # GEF loads automatically; prompt is gef➤
+./assembler.sh helloWorld.s -g # assemble + link, then open in gdb
+</code></pre>
+<h2 id="info"><a class="header" href="#info">Info</a></h2>
+<p><code>info</code> shows general program information. Use <code>help CMD</code> (e.g. <code>help info</code>) for documentation on any command.</p>
+<pre><code>gef➤  info functions
+Non-debugging symbols:
+0x0000000000401000  _start
+
+gef➤  info variables
+Non-debugging symbols:
+0x0000000000402000  message
+0x0000000000402012  __bss_start
+0x0000000000402012  _edata
+0x0000000000402018  _end
+</code></pre>
+<p><code>message</code> is our variable; <code>__bss_start</code>, <code>_edata</code>, and <code>_end</code> are default symbols marking memory segment boundaries.</p>
+<h2 id="disassemble"><a class="header" href="#disassemble">Disassemble</a></h2>
+<p><code>disas FUNC</code> shows a function’s instructions with their addresses:</p>
+<pre><code>gef➤  disas _start
+   0x0000000000401000 &lt;+0&gt;:   mov    eax,0x1
+   0x0000000000401005 &lt;+5&gt;:   mov    edi,0x1
+   0x000000000040100a &lt;+10&gt;:  movabs rsi,0x402000
+   0x0000000000401014 &lt;+20&gt;:  mov    edx,0x12
+   0x0000000000401019 &lt;+25&gt;:  syscall
+   0x000000000040101b &lt;+27&gt;:  mov    eax,0x3c
+   0x0000000000401020 &lt;+32&gt;:  mov    edi,0x0
+   0x0000000000401025 &lt;+37&gt;:  syscall
+</code></pre>
+<p>The output mirrors the source and <code>objdump</code> output. The addresses matter most: they are needed to examine variables/operands and to set breakpoints on specific instructions.</p>
+<blockquote>
+<p><strong>Note:</strong> Addresses like <code>0x00000000004xxxxx</code> (rather than raw <code>0xffffffffaa8a25ff</code>) are due to <code>$rip</code>-relative addressing in Position-Independent Executables (PIE): addresses are relative to the instruction pointer within the program’s own virtual memory. PIE can be disabled to reduce exploitation risk.</p>
+</blockquote>
+<h2 id="break"><a class="header" href="#break">Break</a></h2>
+<p>A breakpoint pauses execution at a function, source line, instruction address, or condition. Break at a symbol to stop at a function entry:</p>
+<pre><code>gef➤  break _start
+Breakpoint 1 at 0x401000
+gef➤  run
+</code></pre>
+<p>Use <code>run</code> (or <code>r</code>) to start or restart the program. To stop at a specific instruction, use <code>*</code> to mark the address as a code location:</p>
+<pre><code>gef➤  break *(_start + 10)
+gef➤  break *0x40100a
+</code></pre>
+<p>Use the address shown by <code>disas _start</code> for the current executable. With PIE, runtime addresses can change between runs; prefer a symbol or a symbol-relative offset when possible.</p>
+<p>If the program is already running and stopped, add a breakpoint and use <code>continue</code> (or <code>c</code>) to resume to it. Running <code>run</code> again restarts the program instead. This is useful for resuming past a loop or other code you have already inspected.</p>
+<p>Manage breakpoints with:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>info breakpoints</code></td><td>List breakpoints</td></tr>
+<tr><td><code>disable 1</code> / <code>enable 1</code></td><td>Disable or re-enable breakpoint 1</td></tr>
+<tr><td><code>delete 1</code></td><td>Delete breakpoint 1</td></tr>
+<tr><td><code>break *0x401000 if $rax == 0</code></td><td>Stop at the address only when the condition is true</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="examine"><a class="header" href="#examine">Examine</a></h2>
+<p>GDB’s <code>x</code> command examines memory using <code>x/FMT ADDRESS</code>. <code>FMT</code> combines an optional count, a display format, and a size:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Part</th><th>Meaning</th><th>Examples</th></tr>
+</thead>
+<tbody>
+<tr><td>Count</td><td>Number of units to display</td><td><code>2</code>, <code>4</code>, <code>10</code></td></tr>
+<tr><td>Format</td><td>How to display each unit</td><td><code>x</code> (hex), <code>d</code> (decimal), <code>s</code> (string), <code>i</code> (instruction)</td></tr>
+<tr><td>Size</td><td>Bytes per unit</td><td><code>b</code> (byte), <code>h</code> (2 bytes), <code>w</code> (4 bytes), <code>g</code> (8 bytes)</td></tr>
+</tbody>
+</table>
+</div>
+<p>For example, show the next four instructions at the instruction pointer:</p>
+<pre><code>gef➤  x/4i $rip
+=&gt; 0x401000 &lt;_start&gt;:      mov    eax,0x1
+   0x401005 &lt;_start+5&gt;:    mov    edi,0x1
+   0x40100a &lt;_start+10&gt;:   movabs rsi,0x402000
+   0x401014 &lt;_start+20&gt;:   mov    edx,0x12
+</code></pre>
+<p>The <code>i</code> format disassembles instructions; the size is not relevant for that format. To display a null-terminated string at an address, use <code>s</code>:</p>
+<pre><code>gef➤  x/s 0x402000
+0x402000:  "Hello HTB Academy!"
+</code></pre>
+<p>For raw memory bytes, use a byte-sized hexadecimal display:</p>
+<pre><code>gef➤  x/8xb 0x401000
+0x401000 &lt;_start&gt;:  0xb8  0x01  0x00  0x00  0xbf  0x01  0x00  0x00
+</code></pre>
+<p>The bytes <code>b8 01 00 00</code> encode <code>mov eax,0x1</code>; multi-byte values are stored in little-endian order on x86. Use <code>info registers</code> to display registers in GDB, or the GEF <code>registers</code> command for its enhanced register view. GEF also displays registers, stack contents, and nearby instructions automatically when execution stops.</p>
+<h2 id="step"><a class="header" href="#step">Step</a></h2>
+<p>The instruction marked with <code>=&gt;</code> in the disassembly is the next one to execute. The two instruction-level commands are:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>stepi</code> or <code>si</code></td><td>Execute one machine instruction, entering a called function</td></tr>
+<tr><td><code>nexti</code> or <code>ni</code></td><td>Execute one machine instruction, stepping over a called function</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both accept a count, such as <code>si 3</code>, to execute three instructions. Pressing Enter on an empty command line repeats the previous command.</p>
+<p>The source-level commands are <code>step</code> (or <code>s</code>) and <code>next</code> (or <code>n</code>). They advance by source line; <code>step</code> enters functions while <code>next</code> steps over them. Without line-number debugging information, source-level stepping may continue until GDB reaches a location with line information or returns from the current function. For bare assembly, use <code>si</code> and <code>ni</code> to control execution instruction by instruction.</p>
+<h2 id="modify"><a class="header" href="#modify">Modify</a></h2>
+<p>While the program is stopped, GDB can change register values and memory. To change a register, use <code>set</code>:</p>
+<pre><code>gef➤  set $rdx = 0x9
+</code></pre>
+<p>GEF adds a <code>patch</code> command for writing values to memory. Check <code>help patch</code> for its supported sizes and syntax. For example, at a breakpoint before a <code>write</code> system call, replace the string and set the byte count in <code>$rdx</code> to match:</p>
+<pre><code>gef➤  patch string 0x402000 "Patched!\\x0a"
+gef➤  set $rdx = 0x9
+gef➤  continue
+Patched!
+</code></pre>
+<p>The string patch only overwrites the bytes provided; any old bytes after them remain in memory. The system-call length controls how many bytes are written, which is why the register value must match the intended output. The <code>patch</code> command is provided by GEF; without GEF, use GDB’s <code>set</code> command with an appropriately typed memory expression.</p>
+<h2 id="summary"><a class="header" href="#summary">Summary</a></h2>
+<p>Set breakpoints to pause at points of interest, examine registers and memory to understand the current state, step through instructions to observe changes, and modify state to test how different values affect execution.</p>
+<hr>
+<h1 id="calling-conventions"><a class="header" href="#calling-conventions">Calling Conventions</a></h1>
+<p>The <strong>cdecl</strong> convention is standard for C on 32-bit x86 Linux:</p>
+<ol>
+<li>Caller pushes arguments onto the stack <strong>right-to-left</strong> (last arg first)</li>
+<li>Caller executes <code>call function</code> (pushes return address, jumps)</li>
+<li>Callee sets up a stack frame (<code>push %ebp; mov %esp, %ebp</code>)</li>
+<li>Callee uses <code>%eax</code> (and <code>%edx</code> for 64-bit values) for return value</li>
+<li>Callee restores <code>%ebx</code>, <code>%esi</code>, <code>%edi</code>, <code>%ebp</code>, <code>%esp</code> (<strong>callee-saved</strong>)</li>
+<li><code>%eax</code>, <code>%ecx</code>, <code>%edx</code> are <strong>caller-saved</strong> (callee may clobber them)</li>
+<li>Caller cleans up arguments from the stack after <code>ret</code></li>
+</ol>
+<pre><code class="language-asm"># Calling a C function: int result = add(3, 5);
+pushl $5                 # push second argument
+pushl $3                 # push first argument
+call  add                # call; return value will be in %eax
+addl  $8, %esp           # caller cleans up 2 × 4 bytes of args
+# %eax now holds the return value
+</code></pre>
+<h3 id="register-saverestore-summary"><a class="header" href="#register-saverestore-summary">Register save/restore summary</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Register</th><th>Who saves?</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>EAX</code></td><td>Caller</td><td>Return value</td></tr>
+<tr><td><code>ECX</code></td><td>Caller</td><td>Often used as scratch</td></tr>
+<tr><td><code>EDX</code></td><td>Caller</td><td>High half of return for 64-bit values</td></tr>
+<tr><td><code>EBX</code></td><td>Callee</td><td>Must be preserved across calls</td></tr>
+<tr><td><code>ESI</code></td><td>Callee</td><td>Must be preserved</td></tr>
+<tr><td><code>EDI</code></td><td>Callee</td><td>Must be preserved</td></tr>
+<tr><td><code>EBP</code></td><td>Callee</td><td>Frame pointer — must be preserved</td></tr>
+<tr><td><code>ESP</code></td><td>Both</td><td>Caller sets up args; callee must restore before ret</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h1 id="example-programs"><a class="header" href="#example-programs">Example Programs</a></h1>
+<h2 id="program1s--register-moves-and-exit"><a class="header" href="#program1s--register-moves-and-exit">program1.s — register moves and exit</a></h2>
+<pre><code class="language-asm">.section .text
+.global _start
+
+_start:
+    movl $42, %eax       # load 42 into eax
+    movl %eax, %ebx      # copy eax -&gt; ebx
+    movl %ebx, %ecx      # copy ebx -&gt; ecx
+
+    movl $1,  %eax       # syscall: exit
+    xorl %ebx, %ebx      # exit code 0
+    int  $0x80
+</code></pre>
+<p>Demonstrates <code>movl</code> between registers and the exit syscall. <code>xorl %ebx, %ebx</code> is the idiomatic zero — it is shorter and faster than <code>movl $0, %ebx</code>.</p>
+<h2 id="program2asm--intel-syntax-minimal-exit"><a class="header" href="#program2asm--intel-syntax-minimal-exit">program2.asm — Intel syntax minimal exit</a></h2>
+<pre><code class="language-asm">.global start
+.intel_syntax
+
+.section .text
+_start:
+    mov %eax, 1          # syscall: exit
+    mov %ebx, 0          # exit code 0
+    int 0x80
+</code></pre>
+<p>Same logic in Intel syntax (GAS Intel mode). Note: GAS Intel syntax still uses <code>%</code> on register names unlike NASM.</p>
+<h2 id="stackasm--stack-arithmetic"><a class="header" href="#stackasm--stack-arithmetic">stack.asm — stack arithmetic</a></h2>
+<pre><code class="language-asm">.section .text
+.global _start
+
+_start:
+    pushl $10            # push 10 onto stack  (esp = esp - 4)
+    pushl $20            # push 20 onto stack  (esp = esp - 4)
+
+    movl (%esp),   %eax  # eax = top of stack = 20
+    addl 4(%esp),  %eax  # eax += *(esp+4) = 10  →  eax = 30
+
+    addl $8, %esp        # pop both values (esp = esp + 8)
+
+    movl $1,  %eax       # syscall: exit
+    xorl %ebx, %ebx      # exit code 0
+    int  $0x80
+</code></pre>
+<p>Demonstrates <code>push</code>/<code>pop</code> mechanics, stack-relative addressing (<code>4(%esp)</code>), and manual stack cleanup. After the two pushes, the stack looks like:</p>
+<pre><code>esp+0 → [ 20 ]
+esp+4 → [ 10 ]
+</code></pre>
+<p><code>addl $8, %esp</code> discards both values — equivalent to two <code>popl</code> instructions without actually reading them into registers.</p>
+<h2 id="string-operations-overview"><a class="header" href="#string-operations-overview">String operations overview</a></h2>
+<pre><code class="language-asm"># Copy 10 dwords from source to destination
+.section .data
+source: .long 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+dest:   .space 40
+
+.section .text
+.global _start
+_start:
+    leal source, %esi    # esi = source address
+    leal dest,   %edi    # edi = destination address
+    movl $10,    %ecx    # count = 10 dwords
+    cld                  # clear DF: increment esi/edi after each step
+    rep movsl            # copy ecx dwords from [esi] to [edi]
+
+    movl $1, %eax
+    xorl %ebx, %ebx
+    int  $0x80
+</code></pre>
+<p><code>rep movsl</code> repeats <code>movsl</code> (move dword from <code>[ESI]</code> to <code>[EDI]</code>, increment both) until <code>ECX</code> reaches zero.</p>
+<hr>
+<h2 id="string-operations-reference"><a class="header" href="#string-operations-reference">String Operations (reference)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Instruction</th><th>Operation</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>movsl</code></td><td><code>mem[edi] = mem[esi]; esi += 4; edi += 4</code></td><td>Copy dword; direction depends on DF</td></tr>
+<tr><td><code>movsb</code></td><td>Same but byte</td><td></td></tr>
+<tr><td><code>stosl</code></td><td><code>mem[edi] = eax; edi += 4</code></td><td>Store EAX into memory at EDI</td></tr>
+<tr><td><code>lodsl</code></td><td><code>eax = mem[esi]; esi += 4</code></td><td>Load dword from ESI into EAX</td></tr>
+<tr><td><code>scasl</code></td><td><code>eax - mem[edi]; edi += 4</code></td><td>Compare EAX to memory at EDI (set flags)</td></tr>
+<tr><td><code>cmpsb</code></td><td>Compare <code>mem[esi]</code> to <code>mem[edi]</code>; advance both</td><td>Used for <code>strcmp</code>-style loops</td></tr>
+<tr><td><code>rep</code></td><td>Repeat next string op ECX times</td><td></td></tr>
+<tr><td><code>repe</code>/<code>repz</code></td><td>Repeat while ZF=1 (equal)</td><td>Used with <code>cmps</code>/<code>scas</code></td></tr>
+<tr><td><code>repne</code>/<code>repnz</code></td><td>Repeat while ZF=0 (not equal)</td><td><code>repne scasb</code> finds a byte in memory</td></tr>
+<tr><td><code>cld</code></td><td>Clear DF (forward direction)</td><td>Call before string ops</td></tr>
+<tr><td><code>std</code></td><td>Set DF (reverse direction)</td><td>Rarely used</td></tr>
+</tbody>
+</table>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../coding/assembly/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../coding/assembly/summary.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../coding/assembly/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../coding/assembly/summary.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-eefea253.min.js"></script>
+        <script src="../../mermaid-init-53b67c53.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
