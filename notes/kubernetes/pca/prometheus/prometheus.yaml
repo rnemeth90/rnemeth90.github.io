@@ -1,0 +1,35 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: nodes
+    relabel_configs:
+      - source_labels: [env]
+        regex: prod
+        action: keep
+
+    file_sd_configs:
+      - files:
+          - file-service-discovery.json
+
+groups:
+  - name: node
+    rules:
+      - alert: node_down
+        expr: up{job="node"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          description: node {{.Labels.instance}} is down!
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - localhost:9093

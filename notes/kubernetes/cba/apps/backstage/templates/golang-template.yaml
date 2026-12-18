@@ -1,0 +1,84 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: golang-service-template
+  title: Go Service
+  description: A production-minded Go HTTP service with formatting, linting, tests, and CI configured
+spec:
+  owner: user:geekyryan
+  type: service
+  parameters:
+    - title: Service details
+      required:
+        - name
+        - owner
+        - modulePath
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Name of the service and its catalog entity
+          ui:autofocus: true
+        description:
+          title: Descriptiongroup:default/geekyryan
+          type: string
+          description: Short description of the service
+        owner:
+          title: Owner
+          type: string
+          description: Team or user responsible for the service
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter: 
+              kind: 
+              - User
+              - Group
+        modulePath:
+          title: Go module path
+          type: string
+          description: Full Go module import path, for example github.com/acme/my-service
+          ui:placeholder: github.com/acme/my-service
+    - title: Repository location
+      required:
+        - repoUrl
+      properties:
+        repoUrl:
+          title: Repository
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts:
+              - github.com
+  steps:
+    - id: fetch-base
+      name: Generate Go service
+      action: fetch:template
+      input:
+        url: ./golang
+        copyWithoutTemplating:
+          - .github/workflows/ci.yaml
+        values:
+          name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          modulePath: ${{ parameters.modulePath }}
+    - id: publish
+      name: Publish repository
+      action: publish:github
+      input:
+        description: ${{ parameters.description }}
+        repoUrl: ${{ parameters.repoUrl }}
+        defaultBranch: main
+    - id: register
+      name: Register service
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps['publish'].output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps['publish'].output.remoteUrl }}
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}
