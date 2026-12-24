@@ -1,26 +1,45 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Linux on GeekyRyan</title>
-    <link>http://localhost:1313/categories/linux/</link>
-    <description>Recent content in Linux on GeekyRyan</description>
-    <generator>Hugo</generator>
-    <language>en</language>
-    <lastBuildDate>Sun, 28 Sep 2025 16:01:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/categories/linux/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Linux Major/Minor Page Faults</title>
-      <link>http://localhost:1313/posts/2025-09-28-linux-page-faults/</link>
-      <pubDate>Sun, 28 Sep 2025 16:01:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/2025-09-28-linux-page-faults/</guid>
-      <description>&lt;p&gt;In this article we&amp;rsquo;ll take a quick look at major/minor page faults in Linux.&lt;/p&gt;&#xA;&lt;p&gt;Minor Page Faults: These occur when a process attempts to access a memory page that is already present in physical RAM but is not yet mapped into the process&amp;rsquo;s own virtual address space. The operating system handles these faults by simply updating the process&amp;rsquo;s page table to include the mapping to the existing page in RAM. This is a relatively fast operation, as no data needs to be loaded from disk. A high number of minor page faults could be indicative of the process uses many shared objects/libraries.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Exploring Netcat</title>
-      <link>http://localhost:1313/posts/2023-11-27-netcat/</link>
-      <pubDate>Mon, 27 Nov 2023 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/2023-11-27-netcat/</guid>
-      <description>&lt;h2 id=&#34;introduction&#34;&gt;&#xA;  Introduction&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#introduction&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Netcat is a versatile networking utility that can be used for a wide range of tasks. It has often been referred to as the &amp;ldquo;network swiss-army knife&amp;rdquo;. Netcat was first released in the mid-90s, and I personally find it ironic to be blogging about it in 2023! But I feel like it is a somewhat cryptic tool, and new engineers or college graduates may not be familiar. This article is meant for those people who are not familiar with it, or have only briefly been exposed.&lt;/p&gt;</description>
-    </item>
-  </channel>
+	<channel>
+		<title>Linux on GeekyRyan</title>
+		<link>http://localhost:1313/categories/linux/</link>
+		<description>Recent content in Linux on GeekyRyan</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 23 Dec 2026 00:00:00 -0500</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/categories/linux/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How Computers Boot Up</title>
+				<link>http://localhost:1313/posts/2026-12-23-how-computers-boot-up/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+				<guid>http://localhost:1313/posts/2026-12-23-how-computers-boot-up/</guid>
+				<description>&lt;p&gt;Turning on a computer looks simple: press a button, wait a bit, and get a login screen. Underneath, though, the machine has to start running before it has an operating system to help it. That job belongs to the firmware and a chain of small programs that eventually load the kernel.&lt;/p&gt;&#xA;&lt;p&gt;The details depend on the machine. This post follows a fairly typical x86-64 PC, where UEFI is the normal path today, and compares it with the older BIOS path. The next post follows Linux after the boot loader hands control to the &lt;a href=&#34;http://localhost:1313/posts/2026-12-23-the-kernel-boot-process/&#34; &gt;kernel&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>The Kernel Boot Process</title>
+				<link>http://localhost:1313/posts/2026-12-23-the-kernel-boot-process/</link>
+				<pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+				<guid>http://localhost:1313/posts/2026-12-23-the-kernel-boot-process/</guid>
+				<description>&lt;p&gt;The &lt;a href=&#34;http://localhost:1313/posts/2026-12-23-how-computers-boot-up/&#34; &gt;previous post&lt;/a&gt; followed a PC from the power button to the boot loader. Now the loader has found the kernel, put it and any supporting files in memory, and is ready to hand over control. What happens next?&lt;/p&gt;&#xA;&lt;p&gt;I’ll focus on a modern x86-64 Linux system. There are several boot protocols, and the details vary by architecture, firmware, kernel configuration, and boot loader. This is a guided tour of the main ideas, not a promise that every machine runs the same sequence of functions.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Linux Major/Minor Page Faults</title>
+				<link>http://localhost:1313/posts/2025-09-28-linux-page-faults/</link>
+				<pubDate>Sun, 28 Sep 2025 16:01:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/2025-09-28-linux-page-faults/</guid>
+				<description>&lt;p&gt;In this article we&amp;rsquo;ll take a quick look at major/minor page faults in Linux.&lt;/p&gt;&#xA;&lt;p&gt;Minor Page Faults: These occur when a process attempts to access a memory page that is already present in physical RAM but is not yet mapped into the process&amp;rsquo;s own virtual address space. The operating system handles these faults by simply updating the process&amp;rsquo;s page table to include the mapping to the existing page in RAM. This is a relatively fast operation, as no data needs to be loaded from disk. A high number of minor page faults could be indicative of the process uses many shared objects/libraries.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Exploring Netcat</title>
+				<link>http://localhost:1313/posts/2023-11-27-netcat/</link>
+				<pubDate>Mon, 27 Nov 2023 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/2023-11-27-netcat/</guid>
+				<description>&lt;h2 id=&#34;introduction&#34;&gt;&#xA;  Introduction&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#introduction&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Netcat is a versatile networking utility that can be used for a wide range of tasks. It has often been referred to as the &amp;ldquo;network swiss-army knife&amp;rdquo;. Netcat was first released in the mid-90s, and I personally find it ironic to be blogging about it in 2023! But I feel like it is a somewhat cryptic tool, and new engineers or college graduates may not be familiar. This article is meant for those people who are not familiar with it, or have only briefly been exposed.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

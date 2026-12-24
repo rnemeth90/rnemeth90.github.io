@@ -26,21 +26,21 @@ This is a great way to build intuition around how compilers translate code, how 
 
 
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Modify Machine Code in Executables">
-  <meta name="twitter:description" content="Modifying Machine Code in Executables Link to heading In this post, we’ll walk through a simple but fun reverse-engineering exercise: taking a compiled C program, locating the machine instructions responsible for printing characters, and modifying those bytes directly in the executable.
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Modify Machine Code in Executables">
+	<meta name="twitter:description" content="Modifying Machine Code in Executables Link to heading In this post, we’ll walk through a simple but fun reverse-engineering exercise: taking a compiled C program, locating the machine instructions responsible for printing characters, and modifying those bytes directly in the executable.
 This is a great way to build intuition around how compilers translate code, how functions map to assembly, and how tools like objdump and xxd help us inspect and patch binaries.">
 
 <meta property="og:url" content="http://localhost:1313/posts/2025-11-23-modify-machine-code/">
-  <meta property="og:site_name" content="GeekyRyan">
-  <meta property="og:title" content="Modify Machine Code in Executables">
-  <meta property="og:description" content="Modifying Machine Code in Executables Link to heading In this post, we’ll walk through a simple but fun reverse-engineering exercise: taking a compiled C program, locating the machine instructions responsible for printing characters, and modifying those bytes directly in the executable.
+	<meta property="og:site_name" content="GeekyRyan">
+	<meta property="og:title" content="Modify Machine Code in Executables">
+	<meta property="og:description" content="Modifying Machine Code in Executables Link to heading In this post, we’ll walk through a simple but fun reverse-engineering exercise: taking a compiled C program, locating the machine instructions responsible for printing characters, and modifying those bytes directly in the executable.
 This is a great way to build intuition around how compilers translate code, how functions map to assembly, and how tools like objdump and xxd help us inspect and patch binaries.">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2025-11-23T16:01:00+00:00">
-    <meta property="article:modified_time" content="2025-11-23T16:01:00+00:00">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-11-23T16:01:00+00:00">
+		<meta property="article:modified_time" content="2025-11-23T16:01:00+00:00">
 
 
 
@@ -130,6 +130,10 @@ This is a great way to build intuition around how compilers translate code, how 
             </li>
           
             <li class="navigation-item">
+              <a class="navigation-link " href="/cv/">CV</a>
+            </li>
+          
+            <li class="navigation-item">
               <a class="navigation-link " href="/posts/">Blog</a>
             </li>
           
@@ -155,6 +159,10 @@ This is a great way to build intuition around how compilers translate code, how 
           
             <li class="navigation-item">
               <a class="navigation-link " href="/links/">Links</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/papers/">Papers</a>
             </li>
           
         
@@ -226,7 +234,7 @@ This is a great way to build intuition around how compilers translate code, how 
 </h2>
 <p>We’ll start with a minimal C program that prints <code>&quot;ab\n&quot;</code>:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;stdio.h&gt;</span><span class="cp">
-</span></span></span><span class="line"><span class="cl"><span class="cp"></span>
+</span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">main</span><span class="p">()</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="nf">putchar</span><span class="p">(</span><span class="sc">&#39;a&#39;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">  <span class="nf">putchar</span><span class="p">(</span><span class="sc">&#39;b&#39;</span><span class="p">);</span>

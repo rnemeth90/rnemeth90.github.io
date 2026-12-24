@@ -24,24 +24,24 @@ Github Actions is a cross-platform CI/CD pipeline that allows you to build, test
 
 
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Building a Golang App with Github Actions">
-  <meta name="twitter:description" content="In this article, we’ll take a quick look at building a Golang app with Github actions. This process can be applied to just about any app written in any language though. We’ll cover the following:
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Building a Golang App with Github Actions">
+	<meta name="twitter:description" content="In this article, we’ll take a quick look at building a Golang app with Github actions. This process can be applied to just about any app written in any language though. We’ll cover the following:
 What are github actions? Setting up the workflow to build, test, and deploy a binary Github Actions is a cross-platform CI/CD pipeline that allows you to build, test, package, and release your software. Actions can be triggered manually or based on events that happen within your Github repo. They are powerful and I suggest you read more at the Official Docs">
 
 <meta property="og:url" content="http://localhost:1313/posts/2022-12-24-gh-actions-copy/">
-  <meta property="og:site_name" content="GeekyRyan">
-  <meta property="og:title" content="Building a Golang App with Github Actions">
-  <meta property="og:description" content="In this article, we’ll take a quick look at building a Golang app with Github actions. This process can be applied to just about any app written in any language though. We’ll cover the following:
+	<meta property="og:site_name" content="GeekyRyan">
+	<meta property="og:title" content="Building a Golang App with Github Actions">
+	<meta property="og:description" content="In this article, we’ll take a quick look at building a Golang app with Github actions. This process can be applied to just about any app written in any language though. We’ll cover the following:
 What are github actions? Setting up the workflow to build, test, and deploy a binary Github Actions is a cross-platform CI/CD pipeline that allows you to build, test, package, and release your software. Actions can be triggered manually or based on events that happen within your Github repo. They are powerful and I suggest you read more at the Official Docs">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2022-12-23T00:00:00+00:00">
-    <meta property="article:modified_time" content="2022-12-23T00:00:00+00:00">
-    <meta property="article:tag" content="Golang">
-    <meta property="article:tag" content="Github-Actions">
-    <meta property="article:tag" content="CI/CD">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-12-23T00:00:00+00:00">
+		<meta property="article:modified_time" content="2022-12-23T00:00:00+00:00">
+		<meta property="article:tag" content="Golang">
+		<meta property="article:tag" content="Github-Actions">
+		<meta property="article:tag" content="CI/CD">
 
 
 
@@ -131,6 +131,10 @@ What are github actions? Setting up the workflow to build, test, and deploy a bi
             </li>
           
             <li class="navigation-item">
+              <a class="navigation-link " href="/cv/">CV</a>
+            </li>
+          
+            <li class="navigation-item">
               <a class="navigation-link " href="/posts/">Blog</a>
             </li>
           
@@ -156,6 +160,10 @@ What are github actions? Setting up the workflow to build, test, and deploy a bi
           
             <li class="navigation-item">
               <a class="navigation-link " href="/links/">Links</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/papers/">Papers</a>
             </li>
           
         
@@ -198,7 +206,7 @@ What are github actions? Setting up the workflow to build, test, and deploy a bi
       <span class="separator">•</span>
     <a href="/categories/github/">Github</a>
       <span class="separator">•</span>
-    <a href="/categories/devops/">DevOps</a></div>
+    <a href="/categories/devops/">Devops</a></div>
 
           <div class="tags">
   <i class="fa-solid fa-tag" aria-hidden="true"></i>
@@ -232,16 +240,16 @@ written in any language though. We&rsquo;ll cover the following:</p>
 </span></span></code></pre></div><p>Then create a yaml file (you can name it anything you want) with the content below:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">build-release-binary</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">run-name</span><span class="p">:</span><span class="w"> </span><span class="l">Create Github Release for GoLang binary</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">run-name</span><span class="p">:</span><span class="w"> </span><span class="l">Create Github Release for GoLang binary</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c"># anytime we push to our repo with a tag starting with the</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c"># letter &#39;r&#39;, we run the build</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">on</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># anytime we push to our repo with a tag starting with the</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c"># letter &#39;r&#39;, we run the build</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">on</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">push</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">tags</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="s1">&#39;r*&#39;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">jobs</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">jobs</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">build</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l">ubuntu-22.04</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">permissions</span><span class="p">:</span><span class="w">
@@ -269,7 +277,7 @@ written in any language though. We&rsquo;ll cover the following:</p>
 </span></span></span><span class="line"><span class="cl"><span class="sd">        fi
 </span></span></span><span class="line"><span class="cl"><span class="sd">        go mod tidy
 </span></span></span><span class="line"><span class="cl"><span class="sd">        go build -ldflags &#34;-X main.Version=${GITHUB_REF_NAME} -X main.BuiltBy=github-actions&#34; main.go
-</span></span></span><span class="line"><span class="cl"><span class="sd">        execFile=$(find . -type f -executable)</span><span class="w">        
+</span></span></span><span class="line"><span class="cl"><span class="sd">        execFile=$(find . -type f -executable)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c"># Output more values for debugging</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l">git version</span><span class="w">
@@ -297,7 +305,7 @@ written in any language though. We&rsquo;ll cover the following:</p>
 </span></span></span><span class="line"><span class="cl"><span class="sd">
 </span></span></span><span class="line"><span class="cl"><span class="sd">        echo &#34;currentTag=$currentTag&#34; &gt;&gt; $GITHUB_OUTPUT
 </span></span></span><span class="line"><span class="cl"><span class="sd">        echo &#34;previousTag=$previousTag&#34; &gt;&gt; $GITHUB_OUTPUT
-</span></span></span><span class="line"><span class="cl"><span class="sd">        echo &#34;line_count=$line_count&#34; &gt;&gt; $GITHUB_OUTPUT</span><span class="w">        
+</span></span></span><span class="line"><span class="cl"><span class="sd">        echo &#34;line_count=$line_count&#34; &gt;&gt; $GITHUB_OUTPUT</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c">#  create Github release with release note from file and binary asset attached</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l">ncipollo/release-action@v1</span><span class="w">

@@ -22,24 +22,24 @@ some infrastructure you want to build, prior to deploying something to that infr
 
 
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Chaining YAML Pipelines in Azure Devops">
-  <meta name="twitter:description" content="In this article, we’ll take a quick look at chaining two pipelines together in Azure Devops, so that the completion of one pipeline, triggers the other to run. Microsoft documentation is leaps and bounds ahead of where it used to be. However, I still feel like there is a lot of room for improvement, as it took me a while to figure this out.
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Chaining YAML Pipelines in Azure Devops">
+	<meta name="twitter:description" content="In this article, we’ll take a quick look at chaining two pipelines together in Azure Devops, so that the completion of one pipeline, triggers the other to run. Microsoft documentation is leaps and bounds ahead of where it used to be. However, I still feel like there is a lot of room for improvement, as it took me a while to figure this out.
 Our two pipelines will exist in the same repository. We have a dependent-pipeline, that we only want to run once the source-pipeline is finished. This is useful if you have some infrastructure you want to build, prior to deploying something to that infrastructure.">
 
 <meta property="og:url" content="http://localhost:1313/posts/2022-11-03-chaining-yaml-pipelines-in-azure-devops-copy/">
-  <meta property="og:site_name" content="GeekyRyan">
-  <meta property="og:title" content="Chaining YAML Pipelines in Azure Devops">
-  <meta property="og:description" content="In this article, we’ll take a quick look at chaining two pipelines together in Azure Devops, so that the completion of one pipeline, triggers the other to run. Microsoft documentation is leaps and bounds ahead of where it used to be. However, I still feel like there is a lot of room for improvement, as it took me a while to figure this out.
+	<meta property="og:site_name" content="GeekyRyan">
+	<meta property="og:title" content="Chaining YAML Pipelines in Azure Devops">
+	<meta property="og:description" content="In this article, we’ll take a quick look at chaining two pipelines together in Azure Devops, so that the completion of one pipeline, triggers the other to run. Microsoft documentation is leaps and bounds ahead of where it used to be. However, I still feel like there is a lot of room for improvement, as it took me a while to figure this out.
 Our two pipelines will exist in the same repository. We have a dependent-pipeline, that we only want to run once the source-pipeline is finished. This is useful if you have some infrastructure you want to build, prior to deploying something to that infrastructure.">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2022-11-03T00:00:00+00:00">
-    <meta property="article:modified_time" content="2022-11-03T00:00:00+00:00">
-    <meta property="article:tag" content="Azure">
-    <meta property="article:tag" content="Software">
-    <meta property="article:tag" content="Devops">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-11-03T00:00:00+00:00">
+		<meta property="article:modified_time" content="2022-11-03T00:00:00+00:00">
+		<meta property="article:tag" content="Azure">
+		<meta property="article:tag" content="Software">
+		<meta property="article:tag" content="Devops">
 
 
 
@@ -129,6 +129,10 @@ Our two pipelines will exist in the same repository. We have a dependent-pipelin
             </li>
           
             <li class="navigation-item">
+              <a class="navigation-link " href="/cv/">CV</a>
+            </li>
+          
+            <li class="navigation-item">
               <a class="navigation-link " href="/posts/">Blog</a>
             </li>
           
@@ -154,6 +158,10 @@ Our two pipelines will exist in the same repository. We have a dependent-pipelin
           
             <li class="navigation-item">
               <a class="navigation-link " href="/links/">Links</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/papers/">Papers</a>
             </li>
           
         
@@ -196,7 +204,7 @@ Our two pipelines will exist in the same repository. We have a dependent-pipelin
       <span class="separator">•</span>
     <a href="/categories/azure-devops/">Azure Devops</a>
       <span class="separator">•</span>
-    <a href="/categories/devops/">DevOps</a></div>
+    <a href="/categories/devops/">Devops</a></div>
 
           <div class="tags">
   <i class="fa-solid fa-tag" aria-hidden="true"></i>
@@ -225,43 +233,43 @@ some infrastructure you want to build, prior to deploying something to that infr
 <p>The process is actually quite simple. First, let&rsquo;s define our source pipeline:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="c"># source-pipeline</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">trigger</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span>- <span class="l">main</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">trigger</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl">- <span class="l">main</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">pool</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">pool</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">vmImage</span><span class="p">:</span><span class="w"> </span><span class="l">ubuntu-latest</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">steps</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span>- <span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="l">echo Hello, world!</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">steps</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl">- <span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="l">echo Hello, world!</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;Run a  one-line script&#39;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span>- <span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p">|</span><span class="sd">
+</span></span></span><span class="line"><span class="cl">- <span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p">|</span><span class="sd">
 </span></span></span><span class="line"><span class="cl"><span class="sd">    echo Add other tasks to build, test, and deploy your project.
-</span></span></span><span class="line"><span class="cl"><span class="sd">    echo See https://aka.ms/yaml</span><span class="w">    
+</span></span></span><span class="line"><span class="cl"><span class="sd">    echo See https://aka.ms/yaml</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;Run a multi-line  script&#39;</span><span class="w">
 </span></span></span></code></pre></div><p>Nothing fancy here, just the build in template pipeline that Microsoft gives us for free when we create a &ldquo;Starter Pipeline&rdquo;.</p>
 <p>Now, let&rsquo;s create another pipeline in the same repo that will be triggered when the pipeline above completes:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="c"># dependent-pipeline</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">trigger</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span>- <span class="l">none</span><span class="w"> </span><span class="c"># we want this pipeline to be triggered manually, not based on PR, etc.</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">trigger</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl">- <span class="l">none</span><span class="w"> </span><span class="c"># we want this pipeline to be triggered manually, not based on PR, etc.</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">pool</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">pool</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">vmImage</span><span class="p">:</span><span class="w"> </span><span class="l">ubuntu-latest</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">resources</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">resources</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">pipelines</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">pipeline</span><span class="p">:</span><span class="w"> </span><span class="l">source-pipeline</span><span class="w"> </span><span class="c">#this can be anything</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;source-pipeline&#39;</span><span class="w"> </span><span class="c">#this needs to be the name of the &#39;source&#39; pipeline</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">trigger</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="c"># Run dependent-pipeline pipeline when any run of security-lib-ci completes</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">steps</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span>- <span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="l">echo Hello, world!</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">steps</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl">- <span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="l">echo Hello, world!</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;Run a one-line script&#39;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span>- <span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p">|</span><span class="sd">
+</span></span></span><span class="line"><span class="cl">- <span class="nt">script</span><span class="p">:</span><span class="w"> </span><span class="p">|</span><span class="sd">
 </span></span></span><span class="line"><span class="cl"><span class="sd">    echo Add other tasks to build, test, and deploy your project.
-</span></span></span><span class="line"><span class="cl"><span class="sd">    echo See https://aka.ms/yaml</span><span class="w">    
+</span></span></span><span class="line"><span class="cl"><span class="sd">    echo See https://aka.ms/yaml</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;Run a multi-line script&#39;</span><span class="w">
 </span></span></span></code></pre></div><p>The resources block above defines our dependency. You want to be sure to configure the trigger of the dependent pipeline appropriately as well.</p>
 <p>There are several options for fine-tuning this process. See the office Microsoft documentation below:</p>

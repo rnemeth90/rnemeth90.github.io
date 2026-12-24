@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <title>
+  The Kernel Boot Process · GeekyRyan
+</title>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+
+
+
+<meta name="author" content="Ryan Nemeth">
+<meta name="description" content="The previous post followed a PC from the power button to the boot loader. Now the loader has found the kernel, put it and any supporting files in memory, and is ready to hand over control. What happens next?
+I’ll focus on a modern x86-64 Linux system. There are several boot protocols, and the details vary by architecture, firmware, kernel configuration, and boot loader. This is a guided tour of the main ideas, not a promise that every machine runs the same sequence of functions.">
+<meta name="keywords" content="blog,developer,personal,devops">
+
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="The Kernel Boot Process">
+	<meta name="twitter:description" content="The previous post followed a PC from the power button to the boot loader. Now the loader has found the kernel, put it and any supporting files in memory, and is ready to hand over control. What happens next?
+I’ll focus on a modern x86-64 Linux system. There are several boot protocols, and the details vary by architecture, firmware, kernel configuration, and boot loader. This is a guided tour of the main ideas, not a promise that every machine runs the same sequence of functions.">
+
+<meta property="og:url" content="http://localhost:1313/posts/2026-12-23-the-kernel-boot-process/">
+	<meta property="og:site_name" content="GeekyRyan">
+	<meta property="og:title" content="The Kernel Boot Process">
+	<meta property="og:description" content="The previous post followed a PC from the power button to the boot loader. Now the loader has found the kernel, put it and any supporting files in memory, and is ready to hand over control. What happens next?
+I’ll focus on a modern x86-64 Linux system. There are several boot protocols, and the details vary by architecture, firmware, kernel configuration, and boot loader. This is a guided tour of the main ideas, not a promise that every machine runs the same sequence of functions.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-23T00:00:00-05:00">
+		<meta property="article:modified_time" content="2026-12-23T00:00:00-05:00">
+		<meta property="article:tag" content="Boot">
+		<meta property="article:tag" content="UEFI">
+		<meta property="article:tag" content="Linux">
+		<meta property="article:tag" content="Kernel">
+
+
+
+
+<link rel="canonical" href="http://localhost:1313/posts/2026-12-23-the-kernel-boot-process/">
+
+
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+
+  
+  
+  <link rel="stylesheet" href="/css/coder.css" media="screen">
+
+
+
+
+
+
+  
+    
+    
+    <link rel="stylesheet" href="/css/coder-dark.css" media="screen">
+  
+
+
+
+ 
+
+
+
+
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+
+
+
+<body class="preload-transitions colorscheme-auto">
+  
+<div class="float-container">
+    <a id="dark-mode-toggle" class="colorscheme-toggle">
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+    </a>
+</div>
+
+
+  <main class="wrapper">
+    <nav class="navigation">
+  <section class="container">
+    
+    <a class="navigation-title" href="http://localhost:1313/">
+      GeekyRyan
+    </a>
+    
+    
+      <input type="checkbox" id="menu-toggle" />
+      <label class="menu-button float-right" for="menu-toggle">
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
+      </label>
+      <ul class="navigation-list">
+        
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/about/">About</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/cv/">CV</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/posts/">Blog</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/til/">TIL</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/projects/">Projects</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/tags/">Tags</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/notes/">Notes</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/htb/">HTB</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/links/">Links</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/papers/">Papers</a>
+            </li>
+          
+        
+        
+      </ul>
+    
+  </section>
+</nav>
+
+
+    <div class="content">
+      
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          <h1 class="title">
+            <a class="title-link" href="http://localhost:1313/posts/2026-12-23-the-kernel-boot-process/">
+              The Kernel Boot Process
+            </a>
+          </h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+              <time datetime="2026-12-23T00:00:00-05:00">
+                2026-12-23
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              5-minute read
+            </span>
+          </div>
+          
+          <div class="categories">
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="/categories/systems/">Systems</a>
+      <span class="separator">•</span>
+    <a href="/categories/linux/">Linux</a></div>
+
+          <div class="tags">
+  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+    <span class="tag">
+      <a href="/tags/boot/">Boot</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/uefi/">UEFI</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/linux/">Linux</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/kernel/">Kernel</a>
+    </span></div>
+
+        </div>
+      </header>
+
+      <div class="post-content">
+        
+        <p>The <a href="/posts/2026-12-23-how-computers-boot-up/" >previous post</a> followed a PC from the power button to the boot loader. Now the loader has found the kernel, put it and any supporting files in memory, and is ready to hand over control. What happens next?</p>
+<p>I’ll focus on a modern x86-64 Linux system. There are several boot protocols, and the details vary by architecture, firmware, kernel configuration, and boot loader. This is a guided tour of the main ideas, not a promise that every machine runs the same sequence of functions.</p>
+<h2 id="what-the-loader-gives-the-kernel">
+  What the Loader Gives the Kernel
+  <a class="heading-link" href="#what-the-loader-gives-the-kernel">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>The loader does more than copy a file and jump to its first byte. It has to follow the Linux boot protocol and pass information the kernel cannot yet discover for itself: a command line, an optional initramfs, memory layout, and details about firmware and devices.</p>
+<p>With UEFI, the firmware can start a UEFI boot loader such as GRUB or systemd-boot. Linux can also be started directly: its <strong>EFI stub</strong> makes the kernel image usable as a UEFI application, doing some of the work a separate boot loader would otherwise do. The loader or stub uses UEFI services to load the kernel and supporting files, then exits the firmware’s boot services before the kernel takes over.</p>
+<p>Legacy BIOS boot is different. It starts with boot sectors and historically uses BIOS disk services while loading the kernel. Linux still documents this path, but it is not the only way to boot Linux, and it is not the normal UEFI path.</p>
+<p>On x86, the Linux kernel image is commonly called <code>bzImage</code>. Despite the name, that file is not just a compressed copy of the running kernel: it includes setup code and a compressed kernel payload. A UEFI loader can recognize it as a UEFI image; a traditional loader can use the Linux x86 boot protocol. The same kernel has to be prepared for the handoff required by whichever route is being used.</p>
+<h2 id="from-early-startup-to-start_kernel">
+  From Early Startup to <code>start_kernel()</code>
+  <a class="heading-link" href="#from-early-startup-to-start_kernel">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>The first kernel instructions are architecture-specific assembly. They establish the environment the compiled kernel expects, using the boot parameters passed by the loader. On x86-64, this includes setting up processor state and memory mappings; the compressed kernel startup code also decompresses or relocates the kernel when needed. The exact divisions of work depend on the boot path and kernel build.</p>
+<p>The early code eventually reaches <a href="https://github.com/torvalds/linux/blob/master/init/main.c"  class="external-link" target="_blank" rel="noopener"><code>start_kernel()</code></a>, the start of the main architecture-independent initialization. That function is a long sequence of setup calls, not one magical “start the OS” operation. The kernel initializes core data structures and subsystems, including memory management, scheduling, interrupts, timers, and the device model. It also discovers and configures devices using information provided by firmware and the boot loader.</p>
+<p>If you want to follow this in source, start with the <a href="https://docs.kernel.org/arch/x86/boot.html"  class="external-link" target="_blank" rel="noopener">Linux x86 boot protocol documentation</a>, then browse the <a href="https://github.com/torvalds/linux/tree/master/arch/x86/boot"  class="external-link" target="_blank" rel="noopener">x86 boot code</a> and <a href="https://github.com/torvalds/linux/tree/master/arch/x86/boot/compressed"  class="external-link" target="_blank" rel="noopener">compressed-kernel startup code</a>. The function names are useful landmarks, but line numbers and call paths change between kernel versions.</p>
+<h2 id="starting-other-cpus">
+  Starting Other CPUs
+  <a class="heading-link" href="#starting-other-cpus">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>On a multi-core machine, one processor begins the boot work as the <strong>bootstrap processor</strong> (BSP). The other processors are <strong>application processors</strong> (APs); they do not independently run the whole firmware-to-kernel sequence. Once the kernel has established enough of its own environment, it brings the APs online and initializes them through architecture-specific code. This is one reason the boot process has separate early and later stages.</p>
+<h2 id="the-first-user-space-process">
+  The First User-Space Process
+  <a class="heading-link" href="#the-first-user-space-process">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>The kernel’s early work is not finished when <code>start_kernel()</code> returns. It starts kernel threads and schedules the remaining initialization. The first user-space process is PID 1, but on a typical modern Linux installation it may not be the final init system right away.</p>
+<p>Many systems load an <strong>initramfs</strong> alongside the kernel. The kernel unpacks it into a temporary root filesystem and runs its <code>/init</code> program as PID 1. That small early userspace can load storage drivers, unlock an encrypted disk, assemble RAID or LVM, and mount the real root filesystem. It then switches to that filesystem and starts the system’s regular init program—often <code>systemd</code>, though other implementations exist.</p>
+<p>Without an initramfs, the kernel can try to run an init program directly from the root filesystem. If it cannot find or execute a suitable init, it has nowhere to hand off system management and will eventually panic. Once PID 1 starts, it brings up services, login sessions, and the rest of the user environment.</p>
+<p>The boot CPU also has an idle task. When it has no runnable work, it can enter the kernel’s idle loop; when tasks become runnable, the scheduler runs them instead. So the idle loop is not where the whole boot process ends—it is simply what a CPU does when there is nothing else to run. The kernel, its worker threads, and user-space processes are all active by then.</p>
+<h2 id="what-about-windows">
+  What About Windows?
+  <a class="heading-link" href="#what-about-windows">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>The broad shape is similar: firmware starts a boot manager, the boot manager selects an operating-system loader, and that loader prepares the kernel and supporting data. On a current UEFI Windows installation, firmware launches Windows Boot Manager (<code>bootmgfw.efi</code>). It uses the Boot Configuration Data (BCD) store to select a Windows boot option and starts the Windows OS loader (<code>winload.efi</code>).</p>
+<p>The Windows loader prepares the kernel (<code>ntoskrnl.exe</code>), the hardware abstraction layer, boot-start drivers, and other data before transferring control to the kernel. Windows then initializes its own kernel subsystems and starts the system processes that bring up services and the sign-in experience. The exact process names and ordering differ from the Windows Server 2003-era NTLDR path described in older boot guides; <code>NTLDR</code> and <code>boot.ini</code> are historical here, not the current default.</p>
+<p>Linux and Windows differ substantially in their kernel and user-space designs, but both need the same kind of handoff: firmware and a loader establish enough of a starting environment for the kernel to take ownership, initialize the machine, and start user space.</p>
+<h2 id="further-reading">
+  Further Reading
+  <a class="heading-link" href="#further-reading">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<ul>
+<li><a href="https://docs.kernel.org/arch/x86/boot.html"  class="external-link" target="_blank" rel="noopener">Linux/x86 Boot Protocol</a></li>
+<li><a href="https://docs.kernel.org/admin-guide/efi-stub.html"  class="external-link" target="_blank" rel="noopener">The Linux EFI Boot Stub</a></li>
+<li><a href="https://uefi.org/specs/UEFI/2.11/03_Boot_Manager.html"  class="external-link" target="_blank" rel="noopener">UEFI Specification: Boot Manager</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode"  class="external-link" target="_blank" rel="noopener">Windows boot to UEFI or legacy BIOS mode</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sysinternals/resources/windows-internals"  class="external-link" target="_blank" rel="noopener">Windows Internals</a></li>
+</ul>
+
+      </div>
+
+
+      <footer>
+        
+
+
+        
+        
+        
+        
+        
+        
+        
+      </footer>
+    </article>
+
+    
+  </section>
+
+    </div>
+
+    <footer class="footer">
+  <section class="container">
+    ©
+    
+      2012 -
+    
+    2026
+     Ryan Nemeth 
+    ·
+    
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    
+  </section>
+</footer>
+
+  </main>
+
+  
+
+  
+  
+  <script src="/js/coder.js"></script>
+  
+
+  
+
+  
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+</body>
+
+</html>

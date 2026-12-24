@@ -26,23 +26,23 @@ Azure Key Vault is an Azure cloud service used to securely store secrets, keys, 
 
 
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Accessing Secrets Securely in Azure DevOps Pipelines">
-  <meta name="twitter:description" content="This post will cover a secure method for accessing secrets in Azure DevOps pipelines.
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Accessing Secrets Securely in Azure DevOps Pipelines">
+	<meta name="twitter:description" content="This post will cover a secure method for accessing secrets in Azure DevOps pipelines.
 Why Azure Key Vault? Link to heading Azure Key Vault is an Azure cloud service used to securely store secrets, keys, and certificates. A secret can be any string of characters, such as API keys, passwords, URLs, etc. Azure Key Vault encrypts data at rest and in transit using HTTPS. Depending on the type of Key Vault you are using, data at rest is encrypted using software encryption (AES 256) or HSM-backed keys.">
 
 <meta property="og:url" content="http://localhost:1313/posts/2022-02-19-accessing-secrets-ecurely-in-azure-devops-pipelines/">
-  <meta property="og:site_name" content="GeekyRyan">
-  <meta property="og:title" content="Accessing Secrets Securely in Azure DevOps Pipelines">
-  <meta property="og:description" content="This post will cover a secure method for accessing secrets in Azure DevOps pipelines.
+	<meta property="og:site_name" content="GeekyRyan">
+	<meta property="og:title" content="Accessing Secrets Securely in Azure DevOps Pipelines">
+	<meta property="og:description" content="This post will cover a secure method for accessing secrets in Azure DevOps pipelines.
 Why Azure Key Vault? Link to heading Azure Key Vault is an Azure cloud service used to securely store secrets, keys, and certificates. A secret can be any string of characters, such as API keys, passwords, URLs, etc. Azure Key Vault encrypts data at rest and in transit using HTTPS. Depending on the type of Key Vault you are using, data at rest is encrypted using software encryption (AES 256) or HSM-backed keys.">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2022-02-19T16:02:50+00:00">
-    <meta property="article:modified_time" content="2022-02-19T16:02:50+00:00">
-    <meta property="article:tag" content="Azure">
-    <meta property="article:tag" content="Devops">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-02-19T16:02:50+00:00">
+		<meta property="article:modified_time" content="2022-02-19T16:02:50+00:00">
+		<meta property="article:tag" content="Azure">
+		<meta property="article:tag" content="Devops">
 
 
 
@@ -132,6 +132,10 @@ Why Azure Key Vault? Link to heading Azure Key Vault is an Azure cloud service u
             </li>
           
             <li class="navigation-item">
+              <a class="navigation-link " href="/cv/">CV</a>
+            </li>
+          
+            <li class="navigation-item">
               <a class="navigation-link " href="/posts/">Blog</a>
             </li>
           
@@ -157,6 +161,10 @@ Why Azure Key Vault? Link to heading Azure Key Vault is an Azure cloud service u
           
             <li class="navigation-item">
               <a class="navigation-link " href="/links/">Links</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/papers/">Papers</a>
             </li>
           
         
@@ -281,17 +289,17 @@ Why Azure Key Vault? Link to heading Azure Key Vault is an Azure cloud service u
 <p><a href="https://geekyryan.com/wp-content/uploads/2022/02/image-8-1024x596.png"  class="external-link" target="_blank" rel="noopener"></a></p>
 <p>Choose “Azure Repos Git” &gt; “&lt; your git repo&gt; “, “Starter Pipeline”, and then paste in the following code (You will need to update the ‘azureSubscription’ field with your SPN):</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-YAML" data-lang="YAML"><span class="line"><span class="cl"><span class="nt">trigger</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span>- <span class="l">main</span><span class="w">
+</span></span></span><span class="line"><span class="cl">- <span class="l">main</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">pool</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">pool</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">vmImage</span><span class="p">:</span><span class="w"> </span><span class="l">ubuntu-latest</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">variables</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">variables</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l">kv-secrets</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">pr</span><span class="p">:</span><span class="w"> </span><span class="l">none</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">pr</span><span class="p">:</span><span class="w"> </span><span class="l">none</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">stages</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">stages</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l">print_resource_groups</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">jobs</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">job</span><span class="p">:</span><span class="w"> </span><span class="l">print_resource_groups</span><span class="w">
@@ -304,7 +312,7 @@ Why Azure Key Vault? Link to heading Azure Key Vault is an Azure cloud service u
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">scriptLocation</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;inlineScript&#39;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">inlineScript</span><span class="p">:</span><span class="w"> </span><span class="p">|</span><span class="sd">
 </span></span></span><span class="line"><span class="cl"><span class="sd">              az login --service-principal --username  $(username) --password $(password) --tenant $(tenantId)
-</span></span></span><span class="line"><span class="cl"><span class="sd">              az group list</span><span class="w">              
+</span></span></span><span class="line"><span class="cl"><span class="sd">              az group list</span><span class="w">
 </span></span></span></code></pre></div><p>Now click “Save and Run”, and then “Save and Run” again.</p>
 <p><a href="https://geekyryan.com/wp-content/uploads/2022/02/image-9-1024x596.png"  class="external-link" target="_blank" rel="noopener"></a></p>
 <p>Once the pipeline finishes running, you can see that it was able to read the subscription and create a list of all resource groups found.</p>

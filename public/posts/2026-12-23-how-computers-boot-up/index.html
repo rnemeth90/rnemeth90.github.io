@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <title>
+  How Computers Boot Up · GeekyRyan
+</title>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+
+
+
+<meta name="author" content="Ryan Nemeth">
+<meta name="description" content="Turning on a computer looks simple: press a button, wait a bit, and get a login screen. Underneath, though, the machine has to start running before it has an operating system to help it. That job belongs to the firmware and a chain of small programs that eventually load the kernel.
+The details depend on the machine. This post follows a fairly typical x86-64 PC, where UEFI is the normal path today, and compares it with the older BIOS path. The next post follows Linux after the boot loader hands control to the kernel.">
+<meta name="keywords" content="blog,developer,personal,devops">
+
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="How Computers Boot Up">
+	<meta name="twitter:description" content="Turning on a computer looks simple: press a button, wait a bit, and get a login screen. Underneath, though, the machine has to start running before it has an operating system to help it. That job belongs to the firmware and a chain of small programs that eventually load the kernel.
+The details depend on the machine. This post follows a fairly typical x86-64 PC, where UEFI is the normal path today, and compares it with the older BIOS path. The next post follows Linux after the boot loader hands control to the kernel.">
+
+<meta property="og:url" content="http://localhost:1313/posts/2026-12-23-how-computers-boot-up/">
+	<meta property="og:site_name" content="GeekyRyan">
+	<meta property="og:title" content="How Computers Boot Up">
+	<meta property="og:description" content="Turning on a computer looks simple: press a button, wait a bit, and get a login screen. Underneath, though, the machine has to start running before it has an operating system to help it. That job belongs to the firmware and a chain of small programs that eventually load the kernel.
+The details depend on the machine. This post follows a fairly typical x86-64 PC, where UEFI is the normal path today, and compares it with the older BIOS path. The next post follows Linux after the boot loader hands control to the kernel.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-23T00:00:00-05:00">
+		<meta property="article:modified_time" content="2026-12-23T00:00:00-05:00">
+		<meta property="article:tag" content="Boot">
+		<meta property="article:tag" content="UEFI">
+		<meta property="article:tag" content="BIOS">
+		<meta property="article:tag" content="Linux">
+
+
+
+
+<link rel="canonical" href="http://localhost:1313/posts/2026-12-23-how-computers-boot-up/">
+
+
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+
+  
+  
+  <link rel="stylesheet" href="/css/coder.css" media="screen">
+
+
+
+
+
+
+  
+    
+    
+    <link rel="stylesheet" href="/css/coder-dark.css" media="screen">
+  
+
+
+
+ 
+
+
+
+
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+
+
+
+<body class="preload-transitions colorscheme-auto">
+  
+<div class="float-container">
+    <a id="dark-mode-toggle" class="colorscheme-toggle">
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+    </a>
+</div>
+
+
+  <main class="wrapper">
+    <nav class="navigation">
+  <section class="container">
+    
+    <a class="navigation-title" href="http://localhost:1313/">
+      GeekyRyan
+    </a>
+    
+    
+      <input type="checkbox" id="menu-toggle" />
+      <label class="menu-button float-right" for="menu-toggle">
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
+      </label>
+      <ul class="navigation-list">
+        
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/about/">About</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/cv/">CV</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/posts/">Blog</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/til/">TIL</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/projects/">Projects</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/tags/">Tags</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/notes/">Notes</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/htb/">HTB</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/links/">Links</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/papers/">Papers</a>
+            </li>
+          
+        
+        
+      </ul>
+    
+  </section>
+</nav>
+
+
+    <div class="content">
+      
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          <h1 class="title">
+            <a class="title-link" href="http://localhost:1313/posts/2026-12-23-how-computers-boot-up/">
+              How Computers Boot Up
+            </a>
+          </h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+              <time datetime="2026-12-23T00:00:00-05:00">
+                2026-12-23
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              5-minute read
+            </span>
+          </div>
+          
+          <div class="categories">
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="/categories/systems/">Systems</a>
+      <span class="separator">•</span>
+    <a href="/categories/linux/">Linux</a></div>
+
+          <div class="tags">
+  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+    <span class="tag">
+      <a href="/tags/boot/">Boot</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/uefi/">UEFI</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/bios/">BIOS</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/linux/">Linux</a>
+    </span></div>
+
+        </div>
+      </header>
+
+      <div class="post-content">
+        
+        <p>Turning on a computer looks simple: press a button, wait a bit, and get a login screen. Underneath, though, the machine has to start running before it has an operating system to help it. That job belongs to the firmware and a chain of small programs that eventually load the kernel.</p>
+<p>The details depend on the machine. This post follows a fairly typical x86-64 PC, where UEFI is the normal path today, and compares it with the older BIOS path. The next post follows Linux after the boot loader hands control to the <a href="/posts/2026-12-23-the-kernel-boot-process/" >kernel</a>.</p>
+<h2 id="power-on-and-the-reset-vector">
+  Power On and the Reset Vector
+  <a class="heading-link" href="#power-on-and-the-reset-vector">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>When you press the power button, the power supply and motherboard bring the system’s components up in a controlled order. The processor begins in a special reset state and fetches its first instruction from a fixed address called the <strong>reset vector</strong>. On x86 systems, that address is <code>0xFFFFFFF0</code>, near the top of the processor’s physical address space.</p>
+<p>That sounds odd if you remember that x86 processors start in real-address mode, which has roots in the original 8086. The reset state uses a hidden segment base so the first instruction can be fetched from the reset vector; the firmware then jumps into its main code. Modern processors have many more modes and features than an 8086, so “it starts like an 8086” is a useful historical shorthand, not a literal description of the whole CPU.</p>
+<p>The firmware code lives in nonvolatile flash on the motherboard. At first, the system cannot assume that usable RAM or storage is ready. Firmware initializes enough of the processor, memory controller, and platform hardware to bring up DRAM; on some systems this includes memory training, which can take a moment. It then initializes devices and runs diagnostics. The details and order vary by vendor, so the familiar logo, beeps, and POST screens are not a universal checklist. Some systems can boot without a display or keyboard.</p>
+<p>Firmware also discovers the hardware and makes information about the platform available to the operating system. ACPI tables, for example, describe devices and power-management interfaces. The operating system uses this information later; firmware is not simply assigning every resource once and leaving the kernel out of it.</p>
+<h2 id="uefi-the-usual-boot-path">
+  UEFI: The Usual Boot Path
+  <a class="heading-link" href="#uefi-the-usual-boot-path">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Most current PCs use <strong>UEFI</strong> firmware. UEFI has a boot manager that reads boot options stored in nonvolatile firmware variables. An option identifies a device and, commonly, a file to run from it.</p>
+<p>For a disk, that file is usually on an <strong>EFI System Partition</strong> (ESP), a small partition with a filesystem the firmware can read. The file is a UEFI application: for Linux it might be GRUB, systemd-boot, or the Linux kernel’s own EFI stub; for Windows it is Windows Boot Manager. UEFI loads the selected application and transfers control to it. This is a very different path from “read sector zero and execute it.”</p>
+<p>Secure Boot can add a check here. When enabled, firmware verifies that the boot application is trusted according to its configured keys and policy before running it. Secure Boot does not encrypt the disk or prove that every later part of the boot is harmless; it establishes a chain of authorization for boot components.</p>
+<p>The boot application then loads what the operating system needs. For Linux, that commonly means the kernel, an optional <strong>initramfs</strong>, and the kernel command line. It also passes information about available memory and the firmware environment. Before handing over full control, a UEFI-aware loader stops using firmware boot services. From here on, the kernel is responsible for managing the machine.</p>
+<h2 id="the-older-bios-and-mbr-path">
+  The Older BIOS and MBR Path
+  <a class="heading-link" href="#the-older-bios-and-mbr-path">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>It is still useful to understand the older path because it explains many familiar boot errors and remains available on some systems. In legacy BIOS boot, firmware selects a boot device and reads its first 512-byte sector into memory at <code>0x7C00</code>, then jumps to it. On a partitioned disk this sector is usually the <strong>Master Boot Record</strong> (MBR).</p>
+<p>An MBR conventionally contains boot code, a four-entry partition table, and a signature. The BIOS does not understand the partition table; the code in the MBR does. Traditional MBR code looks for a partition marked active, loads that partition’s boot sector, and jumps to it. Other boot loaders can use the small MBR area to load more of their own code instead. That is why a message such as “Missing operating system” may come from the disk’s boot code rather than the firmware.</p>
+<p>This is the path behind older descriptions of GRUB Stage 1 and Stage 2, and Windows’ old NTLDR loader. Current GRUB, UEFI boot, and modern Windows do not generally follow that exact sequence. A GPT disk may also contain a protective MBR, but that does not make the MBR the UEFI boot loader.</p>
+<h2 id="the-handoff">
+  The Handoff
+  <a class="heading-link" href="#the-handoff">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<p>Whether the loader was started by UEFI or by legacy BIOS, its job is to put the operating system’s starting pieces in memory, provide the parameters they need, and transfer control according to the platform’s boot protocol. The protocol is different for each operating system and architecture; there is no single universal “kernel entry” procedure.</p>
+<p>For Linux on x86, the details include a small setup area and a larger kernel image. Older BIOS loaders relied on BIOS disk services and real-mode code. A current UEFI boot can instead launch the kernel through its EFI stub, and modern loaders use the Linux boot protocol to hand off the necessary information. The kernel then takes over processor and memory initialization. That’s where the next post picks up.</p>
+<h2 id="further-reading">
+  Further Reading
+  <a class="heading-link" href="#further-reading">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<ul>
+<li><a href="https://uefi.org/specs/UEFI/2.11/03_Boot_Manager.html"  class="external-link" target="_blank" rel="noopener">UEFI Specification: Boot Manager</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode"  class="external-link" target="_blank" rel="noopener">Microsoft: Boot to UEFI Mode or Legacy BIOS Mode</a></li>
+<li><a href="https://docs.kernel.org/arch/x86/boot.html"  class="external-link" target="_blank" rel="noopener">Linux/x86 Boot Protocol</a></li>
+<li><a href="https://docs.kernel.org/admin-guide/efi-stub.html"  class="external-link" target="_blank" rel="noopener">The Linux EFI Boot Stub</a></li>
+</ul>
+
+      </div>
+
+
+      <footer>
+        
+
+
+        
+        
+        
+        
+        
+        
+        
+      </footer>
+    </article>
+
+    
+  </section>
+
+    </div>
+
+    <footer class="footer">
+  <section class="container">
+    ©
+    
+      2012 -
+    
+    2026
+     Ryan Nemeth 
+    ·
+    
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    
+  </section>
+</footer>
+
+  </main>
+
+  
+
+  
+  
+  <script src="/js/coder.js"></script>
+  
+
+  
+
+  
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+</body>
+
+</html>
