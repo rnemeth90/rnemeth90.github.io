@@ -1,0 +1,30 @@
+global:
+  # smtp_smarthost: smtp.example.org:587
+  # smtp_from: alerts@geekyryan.com
+  slack_api_url_file: /run/secrets/slack_api_url
+
+route:
+  receiver: slack-notifications
+  group_by:
+    - alertname
+    - job
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  # routes:
+  #   - match_re:
+  #       job: (node|windows)
+  #     receiver: infra_email
+  #   - matchers:
+  #       job: kubernetes
+  #     receiver: kubernetes
+
+receivers:
+  - name: 'slack-notifications'
+    slack_configs:
+      - channel: '#infra-alerts'
+        send_resolved: true
+  # - name: kubernetes
+  #   slack_configs:
+  #     - channel: '#alerts'
+  #       text: 'https://example.com/alerts/{{ .GroupLabels.app }}/'

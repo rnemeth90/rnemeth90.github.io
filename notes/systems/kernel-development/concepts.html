@@ -1,0 +1,433 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Generic Kernel Development Notes - notebook</title>
+
+
+        <!-- Custom HTML head -->
+        <link rel="icon" href="theme/logo.png">
+        
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/custom-e80eafda.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-1c32af66.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-ab5a0482.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <a href="https://rnemeth90.github.io" class="back-to-blog">
+                    🏠 Back to Blog
+                </a>
+                
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">notebook</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="generic-kernel-development-notes"><a class="header" href="#generic-kernel-development-notes">Generic Kernel Development Notes</a></h1>
+<p>Non-standardized (linux,windows,etc.) kernel development notes</p>
+<h3 id="multiboot-specification"><a class="header" href="#multiboot-specification">Multiboot Specification</a></h3>
+<p>https://wiki.osdev.org/Multiboot</p>
+<h2 id="contents"><a class="header" href="#contents">Contents</a></h2>
+<ul>
+<li><a href="#using-c-for-kernel-dev">Using C for kernel development</a></li>
+<li><a href="#segmentation">Segmentation</a></li>
+<li><a href="#calling-conventions">Calling conventions</a></li>
+<li><a href="#frame-buffer">Framebuffer</a></li>
+<li><a href="#hardware-output-drivers">Hardware output drivers</a></li>
+</ul>
+<h3 id="using-c-for-kernel-dev"><a class="header" href="#using-c-for-kernel-dev">Using ‘c’ for kernel dev</a></h3>
+<p>Before we call <code>c</code> code from our assembly entrypoint, we need to setup the stack. We could point esp to a random area in memory since, so far, the only thing in the memory is GRUB, BIOS,
+the OS kernel and some memory-mapped I/O. This is not a good idea - we don’t know how much memory
+is available or if the area esp would point to is used by something else. A better idea is to reserve a piece
+of uninitialized memory in the bss section in the ELF file of the kernel. It is better to use the bss section
+instead of the data section to reduce the size of the OS executable. Since GRUB understands ELF, GRUB
+will allocate any memory reserved in the bss section when loading the OS.
+The NASM pseudo-instruction resb [24] can be used to declare uninitialized data:
+KERNEL_STACK_SIZE equ 4096 ; size of stack in bytes
+section .bss
+align 4 ; align at 4 bytes
+kernel_stack: ; label points to beginning of memory
+resb KERNEL_STACK_SIZE ; reserve stack for the kernel
+There is no need to worry about the use of uninitialized memory for the stack, since it is not possible to
+read a stack location that has not been written (without manual pointer fiddling). A (correct) program can
+not pop an element from the stack without having pushed an element onto the stack first. Therefore, the
+memory locations of the stack will always be written to before they are being read.
+The stack pointer is then set up by pointing esp to the end of the kernel_stack memory:
+mov esp, kernel_stack + KERNEL_STACK_SIZE ; point esp to the start of the
+; stack (end of memory area)</p>
+<h3 id="segmentation"><a class="header" href="#segmentation">Segmentation</a></h3>
+<p>In x86 protected mode, a logical address consists of a segment selector and an offset. The selector identifies a descriptor in a descriptor table; the descriptor supplies the segment’s base, limit, type, and privilege attributes. The processor adds the offset to the base and checks the access against the segment limit and permissions to produce a linear address. Paging, if enabled, then translates that linear address to a physical address. Without paging, the linear address is used as the physical address.</p>
+<p>The segment selector is not a literal memory address. In 32-bit protected mode it is 16 bits and contains:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Bits</th><th>Field</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>15–3</td><td>Index</td><td>Descriptor number in the selected table</td></tr>
+<tr><td>2</td><td>TI</td><td><code>0</code> selects the GDT; <code>1</code> selects the LDT</td></tr>
+<tr><td>1–0</td><td>RPL</td><td>Requested privilege level</td></tr>
+</tbody>
+</table>
+</div>
+<p>Each GDT/LDT descriptor is 8 bytes, so a descriptor’s byte offset is <code>index * 8</code>. For example, selector <code>0x08</code> has index 1 and selects the second GDT descriptor; <code>0x10</code> has index 2 and selects the third. The first GDT entry is the mandatory null descriptor and is not used as a valid segment.</p>
+<h4 id="segment-registers-and-address-use"><a class="header" href="#segment-registers-and-address-use">Segment registers and address use</a></h4>
+<p>The six segment registers are <code>CS</code>, <code>SS</code>, <code>DS</code>, <code>ES</code>, <code>FS</code>, and <code>GS</code>. In 32-bit protected mode, <code>CS</code> supplies the code-segment selector for instruction fetches, <code>SS</code> is used for stack references, and <code>DS</code> is the default for most other data references. <code>ES</code>, <code>FS</code>, and <code>GS</code> can be used for other data segments. An instruction can override a default segment when required.</p>
+<p>For example, in 32-bit code:</p>
+<pre><code class="language-nasm">mov eax, [esp + 4]       ; stack reference: SS is used by default
+mov ebx, [eax]           ; ordinary data reference: DS is used by default
+mov [eax], ebx
+</code></pre>
+<p>The equivalent explicit segment overrides are <code>mov eax, [ss:esp + 4]</code> and <code>mov ebx, [ds:eax]</code>. The implicit and explicit forms access the same locations when the segment registers contain the expected selectors.</p>
+<h4 id="global-descriptor-table"><a class="header" href="#global-descriptor-table">Global Descriptor Table</a></h4>
+<p>The Global Descriptor Table (GDT) is an OS-managed table of descriptors shared by the system. A Local Descriptor Table (LDT) can provide a separate table, but many operating systems and simple kernels do not need one. A minimal 32-bit flat setup commonly contains:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Selector</th><th>Role</th><th>Base and limit</th><th>Access</th></tr>
+</thead>
+<tbody>
+<tr><td><code>0x00</code></td><td>Null descriptor</td><td>—</td><td>Invalid</td></tr>
+<tr><td><code>0x08</code></td><td>Kernel code</td><td>Base 0, limit covering the 32-bit address space</td><td>Execute/read, DPL 0</td></tr>
+<tr><td><code>0x10</code></td><td>Kernel data</td><td>Base 0, limit covering the 32-bit address space</td><td>Read/write, DPL 0</td></tr>
+</tbody>
+</table>
+</div>
+<p>The code and data segments overlap the same linear address range. This flat model uses segmentation mainly for access type and privilege checks instead of dividing memory into distinct regions. Descriptor granularity and other fields affect the exact encoded limit and attributes.</p>
+<p>Descriptor Privilege Level (DPL) is the privilege associated with a descriptor. x86 defines privilege levels 0–3; level 0 is most privileged. The Current Privilege Level (CPL) is represented by the low bits of <code>CS</code>. Operating systems commonly use level 0 for kernel code and level 3 for user code. The processor applies descriptor-specific privilege checks when a segment is accessed or control is transferred.</p>
+<h4 id="loading-a-gdt-and-its-selectors"><a class="header" href="#loading-a-gdt-and-its-selectors">Loading a GDT and its selectors</a></h4>
+<p><code>LGDT</code> loads the processor’s GDTR from a memory pseudo-descriptor containing a 16-bit table limit followed by the table’s base address. The base is 32 bits in 32-bit mode and 64 bits in 64-bit mode; pack the structure in the architecture’s required layout.</p>
+<pre><code class="language-c">/* 32-bit protected-mode pseudo-descriptor */
+struct gdt_pointer {
+    unsigned short limit;
+    unsigned int base;
+} __attribute__((packed));
+</code></pre>
+<p>After loading the GDT, load data selectors through a general-purpose register; x86 does not allow an immediate operand directly into a segment register:</p>
+<pre><code class="language-nasm">lgdt [gdt_pointer]
+
+mov ax, 0x10            ; kernel data selector
+mov ds, ax
+mov es, ax
+mov fs, ax
+mov gs, ax
+mov ss, ax
+
+jmp 0x08:flush_cs       ; far jump reloads CS with kernel code selector
+flush_cs:
+</code></pre>
+<p>The far jump both changes <code>CS</code> and transfers control to the target. Kernel startup code must construct valid descriptors and selectors for its execution mode before relying on them.</p>
+<h4 id="segmentation-in-x86-64"><a class="header" href="#segmentation-in-x86-64">Segmentation in x86-64</a></h4>
+<p>In 64-bit long mode, most legacy segmentation behavior is disabled: <code>CS</code>, <code>DS</code>, <code>ES</code>, and <code>SS</code> bases are effectively zero and their limits are ignored for normal address translation. Segmentation is not used like the 32-bit base-and-limit model to carve up memory. <code>FS</code> and <code>GS</code> retain usable base addresses for special purposes such as per-CPU or thread-local data, while privilege and code-mode attributes still matter. Paging is the primary memory-isolation and virtual-memory mechanism in modern x86-64 systems.</p>
+<h3 id="calling-conventions"><a class="header" href="#calling-conventions">Calling conventions</a></h3>
+<h5 id="cdecl"><a class="header" href="#cdecl">cdecl</a></h5>
+<ul>
+<li>
+<p>Per the <code>cdecl</code> calling convention, arguments to a function should be passed via the stack and are pushed to the stack right to left</p>
+</li>
+<li>
+<p>The return result is stored in <code>eax</code></p>
+</li>
+<li>
+<p>Example:</p>
+<pre><code class="language-c">  /* The C function */
+  int sum_of_three(int arg1, int arg2, int arg3)
+  {
+  return arg1 + arg2 + arg3;
+  }
+  ; The assembly code
+  external sum_of_three ; the function sum_of_three is defined elsewhere
+  push dword 3 ; arg3
+  push dword 2 ; arg2
+  push dword 1 ; arg1
+  call sum_of_three ; call the function, the result will be in eax
+</code></pre>
+</li>
+<li></li>
+</ul>
+<h3 id="frame-buffer"><a class="header" href="#frame-buffer">Frame Buffer</a></h3>
+<ul>
+<li>
+<p>In legacy VGA text mode, the framebuffer is memory-mapped at <code>0x000B8000</code> and commonly displays 80 columns by 25 rows (columns 0–79, rows 0–24). This address and layout depend on the video mode and platform; modern graphics modes generally use a different framebuffer interface.</p>
+</li>
+<li>
+<p>Each screen cell occupies two bytes: the character byte followed by an attribute byte. The character byte contains the character code (typically ASCII); the attribute byte contains the foreground color in bits 0–3 and background color in bits 4–6. Bit 7 is commonly blink, or may provide background intensity depending on VGA configuration.</p>
+</li>
+<li>
+<p>For row <code>r</code> and column <code>c</code>, the cell index is <code>i = r * 80 + c</code>, and its address is <code>0xB8000 + 2 * i</code>. Thus, the next cell after <code>(0,0)</code> is at <code>0xB8002</code>, not <code>0xB8010</code>.</p>
+</li>
+<li>
+<p>Example: <code>A</code> is <code>0x41</code>. With green foreground (<code>2</code>) and dark-grey background (<code>8</code>, with blink disabled so bit 7 is background intensity), the attribute is <code>(8 &lt;&lt; 4) | 2 = 0x82</code>. The cell bytes are <code>0x41, 0x82</code> (the 16-bit value is <code>0x8241</code> on little-endian x86).</p>
+</li>
+<li>
+<p>A C byte pointer can write a cell by assigning <code>fb[2 * i] = c</code> and <code>fb[2 * i + 1] = (bg &lt;&lt; 4) | fg</code> (masking each color to four bits as appropriate). For example:</p>
+<pre><code class="language-c">#define FB_WIDTH 80
+#define FB_GREEN 2
+#define FB_DARK_GREY 8
+
+volatile unsigned char *fb = (volatile unsigned char *)0xB8000;
+unsigned int i = 0; /* row 0, column 0 */
+
+fb[2 * i] = 'A';
+fb[2 * i + 1] = (FB_DARK_GREY &lt;&lt; 4) | FB_GREEN;
+</code></pre>
+</li>
+<li>
+<p>In kernel code, <code>volatile</code> prevents the compiler from treating device-memory accesses like ordinary memory, but platform-specific memory-mapping and I/O rules still apply. The character/attribute order and color bit layout above are the conventional VGA text-mode format; verify the active mode and hardware interface before relying on them.</p>
+</li>
+</ul>
+<h3 id="hardware-output-drivers"><a class="header" href="#hardware-output-drivers">Hardware Output Drivers</a></h3>
+<p>Operating-system output code commonly separates hardware access from the rest of the kernel through a driver. The first low-level outputs are the VGA text framebuffer and the serial port.</p>
+<h4 id="framebuffer-output"><a class="header" href="#framebuffer-output">Framebuffer output</a></h4>
+<ul>
+<li><strong>Memory-mapped I/O:</strong> Writing a character and attribute pair to the VGA text-memory address updates the displayed screen. Unlike I/O-port devices, memory-mapped devices are read or written through normal memory addresses.</li>
+<li><strong>Cursor:</strong> The VGA cursor position is an I/O-port-controlled 16-bit value. Port <code>0x3D4</code> selects the register being updated, and port <code>0x3D5</code> carries the selected byte:
+<ul>
+<li>command <code>14</code> / register high byte for the cursor position</li>
+<li>command <code>15</code> / register low byte</li>
+</ul>
+</li>
+<li>The cursor position is the linear character index: row 0, column 0 is <code>0</code>; row 0, column 1 is <code>1</code>; row 1, column 0 is <code>80</code>.</li>
+<li>Assembly <code>out</code> instructions are not available directly from C. A small <code>outb(port, data)</code> assembly wrapper using the cdecl stack convention lets C code send I/O-port bytes. A symmetric <code>inb(port)</code> wrapper reads a byte from an I/O port.</li>
+<li>A framebuffer interface should provide a <code>write</code>-style function that copies text to the screen, advances the cursor, and scrolls or wraps when the buffer reaches the bottom.</li>
+</ul>
+<h4 id="serial-port-output"><a class="header" href="#serial-port-output">Serial-port output</a></h4>
+<ul>
+<li>The 16550-compatible UART is controlled through I/O ports and is useful for kernel logging. COM1 commonly starts at base port <code>0x3F8</code>, with COM2 at <code>0x2F8</code>, COM3 at <code>0x3E8</code>, and COM4 at <code>0x2E8</code>; the exact hardware and emulator configuration should be verified.</li>
+<li>Its registers are expressed relative to the COM base:
+<ul>
+<li>data: <code>base + 0</code></li>
+<li>FIFO control: <code>base + 2</code></li>
+<li>line control: <code>base + 3</code></li>
+<li>modem control: <code>base + 4</code></li>
+<li>line status: <code>base + 5</code></li>
+</ul>
+</li>
+<li><strong>Baud rate:</strong> The UART clock is 115200 Hz in the standard configuration. Set divisor <code>115200 / target_baud</code>; send the divisor through the line-control divisor-latch mechanism: set DLAB in line control, write the high divisor byte to base, then the low byte to base.</li>
+<li><strong>Line format:</strong> Configure data bits, parity, stop bits, and break control through the line-control register. A common 8-N-1 setting is <code>0x03</code>: 8 data bits, no parity, one stop bit, DLAB and break disabled.</li>
+<li><strong>FIFO:</strong> Configure the FIFO control register to enable the queue and clear both receive and transmit buffers. A common lab configuration is <code>0xC7</code>, which enables FIFO, clears both queues, and selects a 14-byte trigger threshold on UART implementations that support it.</li>
+<li><strong>Modem control:</strong> Set RTS and DTR for a simple ready-to-send configuration. The UART modem-control value <code>0x03</code> asserts those two control bits; interrupts and loopback are unnecessary for output-only logging.</li>
+<li><strong>Transmit status:</strong> Read the line-status register and test bit 5 (<code>0x20</code>) for an empty transmit holder/queue. Spin until that bit is set before writing the next byte to the data port.</li>
+<li><strong>Bochs logging:</strong> Configure COM1 in <code>bochsrc.txt</code> as <code>com1: enabled=1, mode=file, dev=com1.out</code> to redirect serial output to a log file.</li>
+<li>A serial driver should expose a <code>serial_write</code> function that waits for transmit readiness and writes one byte at a time. It can share a formatting layer with <code>fb_write</code>, but the two hardware implementations should remain separate so kernel callers can choose console, serial, or both as output destinations.</li>
+</ul>
+<h4 id="output-abstraction"><a class="header" href="#output-abstraction">Output abstraction</a></h4>
+<p>Hardware details should stay behind named driver functions. A simple interface can use <code>fb_write(buf, len)</code> for the framebuffer and <code>serial_write(buf, len)</code> for the COM port. A higher-level function can accept a destination and severity, format text, and route messages to one or both drivers. Prefixes such as <code>DEBUG</code>, <code>INFO</code>, and <code>ERROR</code> can distinguish log severity.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../systems/kernel-development/index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../systems/kernel-development/summary.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../systems/kernel-development/index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../systems/kernel-development/summary.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid-eefea253.min.js"></script>
+        <script src="../../mermaid-init-53b67c53.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

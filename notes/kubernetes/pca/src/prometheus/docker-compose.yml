@@ -1,0 +1,44 @@
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    ports:
+      - '9090:9090'
+    volumes:
+      - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alert.rules.yaml:/etc/prometheus/alert.rules.yaml:ro
+      - ./prometheus/file-service-discovery.json:/etc/prometheus/file-service-discovery.json:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - alertmanager
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+    ports:
+      - '9093:9093'
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+    # secrets:
+    # - slack_api_url
+    restart: unless-stopped
+
+  pushgateway:
+    image: prom/pushgateway
+    ports:
+      - '9091:9091'
+    restart: unless-stopped
+
+secrets:
+  slack_api_url:
+    file: ./secrets/slack_api_url
+
+volumes:
+  prometheus-data:
+  alertmanager-data:

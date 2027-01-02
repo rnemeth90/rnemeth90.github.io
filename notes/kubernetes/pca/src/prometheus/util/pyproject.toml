@@ -1,0 +1,22 @@
+[project]
+name = "python-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "rtn", email = "ryannemeth@live.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "prometheus-client>=0.26.0",
+]
+
+[project.scripts]
+python-app = "python_app:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["python_app*"]

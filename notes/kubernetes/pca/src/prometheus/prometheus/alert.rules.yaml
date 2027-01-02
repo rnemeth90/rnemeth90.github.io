@@ -1,0 +1,607 @@
+groups:
+  # ---------------------------------------------------------------------------
+  # Node exporter alerts
+  # Based on the prometheus-community node-exporter mixin.
+  # ---------------------------------------------------------------------------
+  - name: node-exporter
+    interval: 15s
+    rules:
+      - alert: NodeDown
+        expr: 'up{job=~"node|nodes"} == 0'
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Node {{ $labels.instance }} is down'
+          description: 'Prometheus has been unable to scrape node_exporter on {{ $labels.instance }} (job {{ $labels.job }}) for more than 2 minutes.'
+
+      - alert: NodeFilesystemSpaceFillingUp
+        expr: |
+          (
+            node_filesystem_avail_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            /
+            node_filesystem_size_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} < 0.15
+            and
+            node_filesystem_avail_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} >= 0.10 * node_filesystem_size_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            and
+            predict_linear(node_filesystem_avail_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}[6h], 24 * 60 * 60) < 0
+            and
+            node_filesystem_readonly{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} == 0
+          )
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Filesystem on {{ $labels.instance }} is predicted to run out of space within 24 hours'
+          description: 'Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} has only {{ $value | humanizePercentage }} space left and is predicted to fill within 24 hours.'
+
+      - alert: NodeFilesystemSpaceFillingUp
+        expr: |
+          (
+            node_filesystem_avail_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            /
+            node_filesystem_size_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} < 0.10
+            and
+            predict_linear(node_filesystem_avail_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}[6h], 24 * 60 * 60) < 0
+            and
+            node_filesystem_readonly{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} == 0
+          )
+        for: 1h
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Filesystem on {{ $labels.instance }} is predicted to run out of space within 24 hours'
+          description: 'Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} has only {{ $value | humanizePercentage }} space left and is predicted to fill within 24 hours.'
+
+      - alert: NodeFilesystemAlmostOutOfSpace
+        expr: |
+          (
+            node_filesystem_avail_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            /
+            node_filesystem_size_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} < 0.05
+            and
+            node_filesystem_avail_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} >= 0.03 * node_filesystem_size_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            and
+            node_filesystem_readonly{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} == 0
+          )
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Filesystem on {{ $labels.instance }} has less than 5% space left'
+          description: 'Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} has only {{ $value | humanizePercentage }} space left.'
+
+      - alert: NodeFilesystemAlmostOutOfSpace
+        expr: |
+          (
+            node_filesystem_avail_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            /
+            node_filesystem_size_bytes{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} < 0.03
+            and
+            node_filesystem_readonly{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} == 0
+          )
+        for: 30m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Filesystem on {{ $labels.instance }} has less than 3% space left'
+          description: 'Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} has only {{ $value | humanizePercentage }} space left.'
+
+      - alert: NodeFilesystemFilesFillingUp
+        expr: |
+          (
+            node_filesystem_files_free{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            /
+            node_filesystem_files{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} < 0.15
+            and
+            node_filesystem_files_free{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} >= 0.10 * node_filesystem_files{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            and
+            predict_linear(node_filesystem_files_free{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}[6h], 24 * 60 * 60) < 0
+            and
+            node_filesystem_readonly{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} == 0
+          )
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Filesystem on {{ $labels.instance }} is predicted to run out of inodes within 24 hours'
+          description: 'Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} has only {{ $value | humanizePercentage }} inodes left and is predicted to fill within 24 hours.'
+
+      - alert: NodeFilesystemFilesFillingUp
+        expr: |
+          (
+            node_filesystem_files_free{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            /
+            node_filesystem_files{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} < 0.10
+            and
+            predict_linear(node_filesystem_files_free{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}[6h], 24 * 60 * 60) < 0
+            and
+            node_filesystem_readonly{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} == 0
+          )
+        for: 1h
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Filesystem on {{ $labels.instance }} is predicted to run out of inodes within 24 hours'
+          description: 'Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} has only {{ $value | humanizePercentage }} inodes left and is predicted to fill within 24 hours.'
+
+      - alert: NodeFilesystemAlmostOutOfFiles
+        expr: |
+          (
+            node_filesystem_files_free{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            /
+            node_filesystem_files{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} < 0.05
+            and
+            node_filesystem_files_free{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} >= 0.03 * node_filesystem_files{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            and
+            node_filesystem_readonly{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} == 0
+          )
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Filesystem on {{ $labels.instance }} has less than 5% inodes left'
+          description: 'Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} has only {{ $value | humanizePercentage }} inodes left.'
+
+      - alert: NodeFilesystemAlmostOutOfFiles
+        expr: |
+          (
+            node_filesystem_files_free{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"}
+            /
+            node_filesystem_files{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} < 0.03
+            and
+            node_filesystem_readonly{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} == 0
+          )
+        for: 30m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Filesystem on {{ $labels.instance }} has less than 3% inodes left'
+          description: 'Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} has only {{ $value | humanizePercentage }} inodes left.'
+
+      - alert: NodeFilesystemReadonly
+        expr: |
+          node_filesystem_readonly{job=~"node|nodes",fstype!~"tmpfs|overlay|squashfs|vfat|fuse.*|iso9660",mountpoint!~"/run/.*|/snap/.*"} == 1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Filesystem on {{ $labels.instance }} is read-only'
+          description: 'Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} is mounted read-only.'
+
+      - alert: NodeCPUHighUsage
+        expr: |
+          1 - avg by (instance) (rate(node_cpu_seconds_total{job=~"node|nodes",mode="idle"}[5m])) > 0.80
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'High CPU usage on {{ $labels.instance }}'
+          description: 'CPU usage on {{ $labels.instance }} has been above 80% for more than 15 minutes (currently {{ $value | humanizePercentage }}).'
+
+      - alert: NodeMemoryHighUtilization
+        expr: |
+          1 - (
+            node_memory_MemAvailable_bytes{job=~"node|nodes"}
+            /
+            node_memory_MemTotal_bytes{job=~"node|nodes"}
+          ) > 0.90
+          and
+          1 - (
+            node_memory_MemAvailable_bytes{job=~"node|nodes"}
+            /
+            node_memory_MemTotal_bytes{job=~"node|nodes"}
+          ) <= 0.95
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'High memory usage on {{ $labels.instance }}'
+          description: 'Memory usage on {{ $labels.instance }} has been above 90% for more than 10 minutes (currently {{ $value | humanizePercentage }}).'
+
+      - alert: NodeMemoryHighUtilization
+        expr: |
+          1 - (
+            node_memory_MemAvailable_bytes{job=~"node|nodes"}
+            /
+            node_memory_MemTotal_bytes{job=~"node|nodes"}
+          ) > 0.95
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Critical memory usage on {{ $labels.instance }}'
+          description: 'Memory usage on {{ $labels.instance }} has been above 95% for more than 5 minutes (currently {{ $value | humanizePercentage }}).'
+
+      - alert: NodeMemoryMajorPagesFaults
+        expr: |
+          rate(node_vmstat_pgmajfault{job=~"node|nodes"}[5m]) > 500
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'High number of major page faults on {{ $labels.instance }}'
+          description: '{{ $labels.instance }} has been experiencing {{ $value | humanize }} major page faults per second for more than 15 minutes.'
+
+      - alert: NodeSystemSaturation
+        expr: |
+          node_load1{job=~"node|nodes"}
+          /
+          count without (cpu, mode) (node_cpu_seconds_total{job=~"node|nodes",mode="idle"}) > 2
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'System load is high on {{ $labels.instance }}'
+          description: 'The 1-minute load average on {{ $labels.instance }} has been more than 2x the number of CPUs for more than 15 minutes (ratio {{ $value | humanize }}).'
+
+      - alert: NodeDiskIOSaturation
+        expr: |
+          rate(node_disk_io_time_seconds_total{job=~"node|nodes",device!~"loop\\d+"}[5m]) > 0.90
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Disk IO is saturated on {{ $labels.instance }}'
+          description: 'Disk {{ $labels.device }} on {{ $labels.instance }} has been busy more than 90% of the time for over 15 minutes (utilization {{ $value | humanizePercentage }}).'
+
+      - alert: NodeNetworkReceiveErrs
+        expr: |
+          rate(node_network_receive_errs_total{job=~"node|nodes",device!~"lo|veth.*|docker.*|br-.*|virbr.*|cni.*"}[2m])
+          /
+          rate(node_network_receive_packets_total{job=~"node|nodes",device!~"lo|veth.*|docker.*|br-.*|virbr.*|cni.*"}[2m])
+          > 0.01
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Receive errors on {{ $labels.instance }} interface {{ $labels.device }}'
+          description: 'Interface {{ $labels.device }} on {{ $labels.instance }} has been receiving more than 1% packet errors for over an hour.'
+
+      - alert: NodeNetworkTransmitErrs
+        expr: |
+          rate(node_network_transmit_errs_total{job=~"node|nodes",device!~"lo|veth.*|docker.*|br-.*|virbr.*|cni.*"}[2m])
+          /
+          rate(node_network_transmit_packets_total{job=~"node|nodes",device!~"lo|veth.*|docker.*|br-.*|virbr.*|cni.*"}[2m])
+          > 0.01
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Transmit errors on {{ $labels.instance }} interface {{ $labels.device }}'
+          description: 'Interface {{ $labels.device }} on {{ $labels.instance }} has been transmitting more than 1% packet errors for over an hour.'
+
+      - alert: NodeHighNumberConntrackEntriesUsed
+        expr: |
+          node_nf_conntrack_entries{job=~"node|nodes"}
+          /
+          node_nf_conntrack_entries_limit{job=~"node|nodes"} > 0.75
+          and
+          node_nf_conntrack_entries{job=~"node|nodes"}
+          /
+          node_nf_conntrack_entries_limit{job=~"node|nodes"} <= 0.90
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'High conntrack table usage on {{ $labels.instance }}'
+          description: '{{ $labels.instance }} is using {{ $value | humanizePercentage }} of its conntrack table.'
+
+      - alert: NodeHighNumberConntrackEntriesUsed
+        expr: |
+          node_nf_conntrack_entries{job=~"node|nodes"}
+          /
+          node_nf_conntrack_entries_limit{job=~"node|nodes"} > 0.90
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Critical conntrack table usage on {{ $labels.instance }}'
+          description: '{{ $labels.instance }} is using {{ $value | humanizePercentage }} of its conntrack table.'
+
+      - alert: NodeClockSkewDetected
+        expr: |
+          (
+            node_timex_offset_seconds{job=~"node|nodes"} > 0.05
+            and
+            deriv(node_timex_offset_seconds{job=~"node|nodes"}[5m]) >= 0
+          )
+          or
+          (
+            node_timex_offset_seconds{job=~"node|nodes"} < -0.05
+            and
+            deriv(node_timex_offset_seconds{job=~"node|nodes"}[5m]) <= 0
+          )
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Clock skew detected on {{ $labels.instance }}'
+          description: 'Clock on {{ $labels.instance }} is more than 50ms off (offset {{ $value }}s) and the offset is increasing.'
+
+      - alert: NodeClockNotSynchronising
+        expr: |
+          min_over_time(node_timex_sync_status{job=~"node|nodes"}[5m]) == 0
+          and
+          node_timex_maxerror_seconds{job=~"node|nodes"} >= 16
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Clock not synchronising on {{ $labels.instance }}'
+          description: 'Clock on {{ $labels.instance }} has not been synchronising with NTP for more than 10 minutes.'
+
+      - alert: NodeRAIDDegraded
+        expr: |
+          node_md_disks{job=~"node|nodes",state="active"} < ignoring (state) node_md_disks_required{job=~"node|nodes"}
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'RAID array is degraded on {{ $labels.instance }}'
+          description: 'RAID array {{ $labels.device }} on {{ $labels.instance }} has fewer active disks than required.'
+
+      - alert: NodeRAIDDiskFailure
+        expr: |
+          node_md_disks{job=~"node|nodes",state="failed"} > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'RAID disk failure on {{ $labels.instance }}'
+          description: 'RAID array {{ $labels.device }} on {{ $labels.instance }} has {{ $value }} failed disk(s).'
+
+  # ---------------------------------------------------------------------------
+  # Prometheus self-monitoring alerts
+  # Based on the prometheus-operator / kubernetes-mixin Prometheus alerts.
+  # ---------------------------------------------------------------------------
+  - name: prometheus
+    interval: 15s
+    rules:
+      - alert: PrometheusBadConfig
+        expr: |
+          max_over_time(prometheus_config_last_reload_successful{job="prometheus"}[5m]) == 0
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Prometheus configuration failed to reload'
+          description: 'Prometheus failed to reload its configuration. Check the Prometheus logs and validate the configuration with promtool.'
+
+      - alert: PrometheusTargetSyncFailure
+        expr: |
+          increase(prometheus_target_sync_failed_total{job="prometheus"}[5m]) > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Prometheus failed to sync targets'
+          description: 'Prometheus failed to synchronize target discovery for {{ $labels.scrape_pool }}.'
+
+      - alert: PrometheusRuleFailures
+        expr: |
+          increase(prometheus_rule_evaluation_failures_total{job="prometheus"}[5m]) > 0
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Prometheus is failing rule evaluations'
+          description: 'Prometheus has failed to evaluate rules in the past 5 minutes. Check the Prometheus logs for rule evaluation errors.'
+
+      - alert: PrometheusMissingRuleEvaluations
+        expr: |
+          increase(prometheus_rule_group_iterations_missed_total{job="prometheus"}[5m]) > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Prometheus is missing rule evaluations'
+          description: 'Prometheus has missed rule group evaluations for {{ $labels.rule_group }} due to slow evaluation.'
+
+      - alert: PrometheusRuleGroupEvaluationSlow
+        expr: |
+          prometheus_rule_group_last_duration_seconds{job="prometheus"}
+          >
+          prometheus_rule_group_interval_seconds{job="prometheus"}
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Prometheus rule group evaluation is slow'
+          description: 'Rule group {{ $labels.rule_group }} takes longer to evaluate ({{ $value | humanizeDuration }}) than its evaluation interval.'
+
+      - alert: PrometheusNotConnectedToAlertmanagers
+        expr: |
+          max_over_time(prometheus_notifications_alertmanagers_discovered{job="prometheus"}[5m]) < 1
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Prometheus is not connected to any Alertmanagers'
+          description: 'Prometheus has not discovered any Alertmanager instances and cannot send alerts.'
+
+      - alert: PrometheusErrorSendingAlertsToSomeAlertmanager
+        expr: |
+          max without (alertmanager) (
+            rate(prometheus_notifications_errors_total{job="prometheus"}[5m])
+          )
+          /
+          avg without (alertmanager) (
+            rate(prometheus_notifications_sent_total{job="prometheus"}[5m])
+          )
+          * 100 > 1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Prometheus is erroring while sending alerts to some Alertmanager'
+          description: 'Prometheus is encountering errors sending alerts to at least one Alertmanager (error rate {{ $value | humanize }}%).'
+
+      - alert: PrometheusErrorSendingAlertsToAnyAlertmanager
+        expr: |
+          min without (alertmanager) (
+            rate(prometheus_notifications_errors_total{job="prometheus"}[5m])
+          )
+          /
+          avg without (alertmanager) (
+            rate(prometheus_notifications_sent_total{job="prometheus"}[5m])
+          )
+          * 100 > 5
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Prometheus is erroring while sending alerts to all Alertmanagers'
+          description: 'Prometheus is encountering errors sending alerts to all Alertmanager instances (error rate {{ $value | humanize }}%).'
+
+      - alert: PrometheusNotificationQueueRunningFull
+        expr: |
+          predict_linear(prometheus_notifications_queue_length{job="prometheus"}[5m], 60 * 60)
+          >
+          prometheus_notifications_queue_capacity{job="prometheus"}
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Prometheus alert notification queue is predicted to fill up'
+          description: 'Prometheus alert notification queue is predicted to fill up within the next hour. Alerts may be delayed or dropped.'
+
+      - alert: PrometheusTSDBCompactionsFailing
+        expr: |
+          increase(prometheus_tsdb_compactions_failed_total{job="prometheus"}[3h]) > 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Prometheus TSDB is failing compactions'
+          description: 'Prometheus TSDB has failed to compact blocks in the last 3 hours. This can lead to increased disk usage and slower queries.'
+
+      - alert: PrometheusTSDBReloadsFailing
+        expr: |
+          increase(prometheus_tsdb_reloads_failures_total{job="prometheus"}[3h]) > 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Prometheus TSDB is failing reloads'
+          description: 'Prometheus TSDB has failed to reload blocks from disk in the last 3 hours.'
+
+      - alert: PrometheusTSDBWALCorruptions
+        expr: |
+          increase(prometheus_tsdb_wal_corruptions_total{job="prometheus"}[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Prometheus TSDB WAL is corrupted'
+          description: 'Prometheus has detected WAL corruption. Check the Prometheus logs and consider repairing the TSDB.'
+
+      - alert: PrometheusOutOfOrderTimestamps
+        expr: |
+          increase(prometheus_target_scrapes_sample_out_of_order_total{job="prometheus"}[10m]) > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Prometheus is rejecting out-of-order samples'
+          description: 'Prometheus has rejected samples from scrape target {{ $labels.instance }} due to out-of-order timestamps.'
+
+      - alert: PrometheusHighQueryLoad
+        expr: |
+          avg_over_time(prometheus_engine_queries{job="prometheus"}[5m])
+          /
+          max_over_time(prometheus_engine_queries_concurrent_max{job="prometheus"}[5m]) > 0.80
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Prometheus query load is high'
+          description: 'Prometheus query concurrency has been above 80% of its limit for more than 15 minutes (currently {{ $value | humanizePercentage }}).'
+
+      - alert: PrometheusTooManyRestarts
+        expr: |
+          changes(process_start_time_seconds{job="prometheus"}[15m]) > 2
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Prometheus has restarted more than twice in the last 15 minutes'
+          description: 'Prometheus has restarted {{ $value }} times in the last 15 minutes. Check for crashes or OOMKills.'
+
+  # ---------------------------------------------------------------------------
+  # Alertmanager self-monitoring alerts
+  # Based on the prometheus-operator / kubernetes-mixin Alertmanager alerts.
+  # Requires an Alertmanager scrape job labelled job="alertmanager".
+  # ---------------------------------------------------------------------------
+  - name: alertmanager
+    interval: 15s
+    rules:
+      - alert: AlertmanagerFailedReload
+        expr: |
+          max_over_time(alertmanager_config_last_reload_successful{job="alertmanager"}[5m]) == 0
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Alertmanager configuration failed to reload'
+          description: 'Alertmanager failed to reload its configuration. Check the Alertmanager logs and validate the configuration with amtool.'
+
+      - alert: AlertmanagerMembersInconsistent
+        expr: |
+          alertmanager_cluster_members{job="alertmanager"}
+          < on (job) group_left
+          count by (job) (alertmanager_cluster_members{job="alertmanager"})
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Alertmanager cluster members are inconsistent'
+          description: 'Alertmanager instance {{ $labels.instance }} reports {{ $value }} cluster members, which does not match the number of Alertmanager instances being scraped.'
+
+      - alert: AlertmanagerConfigInconsistent
+        expr: |
+          count(count by (config_hash) (alertmanager_config_hash{job="alertmanager"})) > 1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Alertmanager configurations are inconsistent'
+          description: 'Alertmanager instances are running different configurations (different config hashes).'
+
+      - alert: AlertmanagerClusterCrashLooping
+        expr: |
+          changes(process_start_time_seconds{job="alertmanager"}[15m]) > 2
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Alertmanager is crash looping'
+          description: 'Alertmanager instance {{ $labels.instance }} has restarted {{ $value }} times in the last 15 minutes.'
+
+      - alert: AlertmanagerFailedToSendAlerts
+        expr: |
+          rate(alertmanager_notifications_failed_total{job="alertmanager"}[5m])
+          /
+          rate(alertmanager_notifications_total{job="alertmanager"}[5m]) > 0.01
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Alertmanager is failing to send alerts'
+          description: 'Alertmanager instance {{ $labels.instance }} is failing to send more than 1% of notifications via {{ $labels.integration }}.'
+
+      - alert: AlertmanagerClusterFailedToSendAlerts
+        expr: |
+          min by (integration) (
+            rate(alertmanager_notifications_failed_total{job="alertmanager"}[5m])
+          )
+          /
+          avg by (integration) (
+            rate(alertmanager_notifications_total{job="alertmanager"}[5m])
+          ) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'All Alertmanager instances are failing to send alerts'
+          description: 'All Alertmanager instances are failing to send more than 1% of notifications via {{ $labels.integration }}.'
